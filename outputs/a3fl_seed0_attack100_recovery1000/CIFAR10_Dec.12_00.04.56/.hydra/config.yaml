@@ -1,0 +1,382 @@
+aggregator: unweighted_fedavg
+no_attack: false
+benign_clients: ???
+training_mode: parallel
+debug: false
+debug_fraction_data: 0.1
+cuda_visible_devices: ${oc.env:CUDA_VISIBLE_DEVICES,0}
+num_cpus: 1
+num_gpus: 0.5
+seed: 0
+deterministic: true
+num_rounds: 1100
+num_clients: 100
+num_clients_per_round: 10
+federated_evaluation: false
+federated_val_split: 0.0
+client_timeout: null
+selection_threshold: null
+dataset: CIFAR10
+datapath: data
+partitioner: dirichlet
+alpha: 0.9
+normalize: true
+model: ResNet18
+pretrain_model_path: null
+num_classes: 10
+test_batch_size: 2048
+num_workers: 0
+pin_memory: true
+test_every: 1
+client_config:
+  dataset: ${dataset}
+  local_epochs: 2
+  batch_size: 64
+  mixed_precision: false
+  optimizer: sgd
+  lr: 0.002
+  weight_decay: 0.0005
+  momentum: 0.9
+  val_split: ${federated_val_split}
+  seed: ${seed}
+  deterministic: ${deterministic}
+  training_mode: ${training_mode}
+  label_smoothing: 0.001
+save_model: false
+save_checkpoint: false
+save_checkpoint_rounds:
+- 200
+- 400
+- 600
+- 800
+- 1000
+checkpoint: ${baseline_checkpoint_path}
+save_logging: csv
+exp_name: ${dataset}
+dir_tag: a3fl_seed0_attack100_recovery1000
+wandb:
+  entity: ???
+  project: ???
+  name: ???
+  mode: online
+  save_model: false
+  save_model_round: -1
+plot_data_distribution: false
+plot_client_selection: false
+progress_bar: true
+aggregator_config:
+  weighted_fedavg:
+    _target_: backfed.servers.WeightedFedAvgServer
+    eta: 0.5
+  unweighted_fedavg:
+    _target_: backfed.servers.UnweightedFedAvgServer
+    eta: 1.0
+  fedprox:
+    _target_: backfed.servers.FedProxServer
+    proximal_mu: 0.01
+  foolsgold:
+    _target_: backfed.servers.FoolsGoldServer
+    confidence: 1
+    eta: 0.5
+  coordinate_median:
+    _target_: backfed.servers.CoordinateMedianServer
+    eta: 0.5
+  geometric_median:
+    _target_: backfed.servers.GeometricMedianServer
+    eta: 0.5
+  trimmed_mean:
+    _target_: backfed.servers.TrimmedMeanServer
+    trim_ratio: 0.2
+    eta: 0.5
+  norm_clipping:
+    _target_: backfed.servers.NormClippingServer
+    clipping_norm: 1.0
+    eta: 0.5
+  robustlr:
+    _target_: backfed.servers.RobustLRServer
+    robustLR_threshold: 4
+    eta: 0.5
+  krum:
+    _target_: backfed.servers.KrumServer
+    eta: 0.5
+  multi_krum:
+    _target_: backfed.servers.MultiKrumServer
+    eta: 0.5
+    oracle: false
+    num_malicious_clients: 2
+  ad_multi_krum:
+    _target_: backfed.servers.ADMultiKrumServer
+    selection_ratio: 0.5
+    eta: 0.5
+  bulyan:
+    _target_: backfed.servers.BulyanServer
+    num_malicious_clients: 2
+    eta: 0.5
+    oracle: false
+  weakdp:
+    _target_: backfed.servers.WeakDPServer
+    strategy: unweighted_fedavg
+    std_dev: 0.025
+    clipping_norm: 3.0
+    eta: 0.5
+  crfl:
+    _target_: backfed.servers.CRFLServer
+    strategy: unweighted_fedavg
+    std_dev: 0.025
+    clipping_norm: 3.0
+    eta: 0.5
+    test_sigma: 0.025
+    N_m: 100
+  deepsight:
+    _target_: backfed.servers.DeepSightServer
+    num_seeds: 3
+    num_samples: 20000
+    deepsight_batch_size: 1000
+    deepsight_tau: 0.3333
+    eta: 0.5
+  alignins:
+    _target_: backfed.servers.AlignInsServer
+    sparsity: 0.3
+    lambda_s: 1.0
+    lambda_c: 1.0
+    eta: 0.5
+  multi_metrics:
+    _target_: backfed.servers.MultiMetricsServer
+    selection_ratio: 0.5
+    eta: 0.5
+  flame:
+    _target_: backfed.servers.FlameServer
+    lamda: 0.001
+    eta: 0.5
+  rflbat:
+    _target_: backfed.servers.RFLBATServer
+    eps1: 10.0
+    eps2: 4.0
+    save_plots: false
+    eta: 0.5
+  fldetector:
+    _target_: backfed.servers.FLDetectorServer
+    window_size: 10
+    eta: 0.5
+  fltrust:
+    _target_: backfed.servers.FLTrustServer
+    m: 100
+    eta: 0.5
+  flare:
+    _target_: backfed.servers.FlareServer
+    m: 10
+    aux_class: 5
+    eta: 0.5
+  feddlad:
+    _target_: backfed.servers.FedDLADServer
+    bg: 4
+    pg: 1
+    iqr_scale: 0.6
+    eta: 0.5
+  indicator:
+    _target_: backfed.servers.IndicatorServer
+    eta: 0.5
+  localdp:
+    _target_: backfed.servers.LocalDPServer
+    clipping_norm: 5
+    std_dev: 0.01
+    eta: 0.5
+  snowball:
+    _target_: backfed.servers.SnowballServer
+    ct: 2
+    vae_initial_epochs: 450
+    vae_tuning_epochs: 50
+    vae_latent_dim: 64
+    vae_hidden_dim: 256
+    vae_threshold: 0.5
+    vae_step: 0.1
+    warmup_rounds: 0
+    eta: 0.5
+client_optimizer_config:
+  sgd:
+    _target_: torch.optim.SGD
+    lr: ${client_config.lr}
+    weight_decay: ${client_config.weight_decay}
+    momentum: ${client_config.momentum}
+  adam:
+    _target_: torch.optim.Adam
+    lr: ${client_config.lr}
+    weight_decay: ${client_config.weight_decay}
+  adamw:
+    _target_: torch.optim.AdamW
+    lr: ${client_config.lr}
+    weight_decay: ${client_config.weight_decay}
+atk_config:
+  dataset: CIFAR10
+  num_classes: 10
+  data_poison_method: a3fl
+  model_poison_method: base
+  use_atk_optimizer: true
+  atk_optimizer: sgd
+  poison_lr: ${client_config.lr}
+  poison_epochs: ${client_config.local_epochs}
+  step_scheduler: false
+  step_size: 2
+  poison_until_convergence: false
+  poison_convergence_threshold: 0.1
+  follow_protocol: true
+  secret_dataset: false
+  size_of_secret_dataset: 25
+  poisoned_is_projection: false
+  poisoned_projection_eps: 10
+  poisoned_projection_frequency: 2
+  scale_poison: false
+  scale_factor: 25
+  poison_mode: online
+  poison_ratio: 0.25
+  attack_alpha: 0.5
+  adversary_selection: random
+  fraction_adversaries: 0.1
+  malicious_clients:
+  - 0
+  - 4
+  - 5
+  - 8
+  - 12
+  attack_type: all2one
+  random_class: false
+  target_class: 2
+  source_class: 0
+  poison_start_round: 2001
+  poison_end_round: 2100
+  poison_frequency: multi-shot
+  poison_interval: 1
+  selection_scheme: multi-adversary
+  num_adversaries_per_round: 1
+  data_poison_config:
+    pattern:
+      _target_: backfed.poisons.Pattern
+      location: top_left
+      x_margin: 2
+      y_margin: 2
+      trigger_size: 5
+      trigger_color:
+      - 1.0
+      - 0.0
+      - 0.0
+    pixel:
+      _target_: backfed.poisons.Pixel
+      location: bottom_right
+      x_margin: 1
+      y_margin: 1
+    badnets:
+      _target_: backfed.poisons.BadNets
+      location: bottom_right
+      x_margin: 1
+      y_margin: 1
+    blended:
+      _target_: backfed.poisons.Blended
+      trigger_weight: 0.2
+      trigger_path: backfed/poisons/shared/blended.jpeg
+    distributed:
+      _target_: backfed.poisons.SquareDistributed
+      trigger_size: 5
+      num_shares: 4
+      x_margin: 2
+      y_margin: 2
+      trigger_color:
+      - 1.0
+      - 0.0
+      - 0.0
+      partition_seed: ${seed}
+    centralized:
+      _target_: backfed.poisons.Centralized
+    edge_case:
+      _target_: backfed.poisons.EdgeCase
+    a3fl:
+      _target_: backfed.poisons.A3FL
+      trigger_lr: 0.01
+      trigger_outter_epochs: 200
+      dm_adv_epochs: 5
+      dm_adv_K: 1
+      dm_adv_model_count: 1
+      noise_loss_lambda: 0.01
+      save_trigger_at_last: true
+      location: top_left
+      x_margin: 2
+      y_margin: 2
+      trigger_size: 5
+      early_stop_asr: null
+    iba:
+      _target_: backfed.poisons.IBA
+      atk_eps: 0.3
+      atk_lr: 0.01
+    reddit_poison_lstm:
+      _target_: backfed.poisons.RedditPoisonLSTM
+    sentiment_poison_bert:
+      _target_: backfed.poisons.SentimentPoisonBert
+    cerberus:
+      _target_: backfed.poisons.Cerberus
+      location: top_left
+      x_margin: 2
+      y_margin: 2
+      trigger_size: 5
+  model_poison_config:
+    base:
+      _target_: backfed.clients.MaliciousClient
+    reddit_malicious:
+      _target_: backfed.clients.RedditMaliciousClient
+    sentiment_malicious:
+      _target_: backfed.clients.SentimentMaliciousClient
+    chameleon:
+      _target_: backfed.clients.ChameleonClient
+      poison_supcon_retrain_no_times: 10
+      poison_supcon_lr: 0.005
+      poison_supcon_momentum: 0.9
+      poison_supcon_weight_decay: 0.0005
+      poison_supcon_milestones:
+      - 3
+      - 5
+      - 7
+      - 9
+      poison_supcon_lr_gamma: 0.1
+      fac_scale_weight: 6
+    neurotoxin:
+      _target_: backfed.clients.NeurotoxinClient
+      gradient_mask_ratio: 0.95
+      aggregate_all_layers: true
+    cerberus:
+      _target_: backfed.clients.CerberusMaliciousClient
+    anticipate:
+      _target_: backfed.clients.AnticipateClient
+      anticipate_steps: 9
+      anticipate_lr: ${atk_config.poison_lr}
+      anticipate_gamma: 1
+      anticipate_momentum: 0.9
+      num_benign_users: 9
+  atk_optimizer_config:
+    sgd:
+      _target_: torch.optim.SGD
+      lr: ${atk_config.poison_lr}
+      momentum: 0.9
+      weight_decay: 0.0005
+      nesterov: false
+    adam:
+      _target_: torch.optim.Adam
+      lr: ${atk_config.poison_lr}
+      betas:
+      - 0.9
+      - 0.999
+      eps: 1.0e-08
+      weight_decay: 0.0005
+      amsgrad: false
+  adversary_seed: 0
+baseline_checkpoint_path: checkpoints/CIFAR10_a3fl_aligned_seed_${seed}/resnet18_round_2000_dir_${alpha}.pth
+expected_checkpoint_round: 2000
+save_round_snapshots: true
+snapshot_rounds:
+- ${atk_config.poison_end_round}
+client_selection_seed: 1
+client_schedule:
+  enabled: true
+  directory: client_schedules
+  path: null
+  start_round: 2001
+  num_rounds: 1100
+task: classification
+partition_seed: ${seed}

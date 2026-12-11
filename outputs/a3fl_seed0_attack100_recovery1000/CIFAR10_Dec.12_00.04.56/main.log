@@ -1,0 +1,60 @@
+[INFO] Failed to auto-detect TPU type.
+[INFO] Failed to configure TPU pod. Got: tpu_name: None, worker_id: None, accelerator_type: None
+[INFO] Local Ray node address: 127.0.0.1
+[INFO] Date: 2026-12-12 | PyTorch 2.7.1+cu128
+[INFO] Total CPUs: 24, Total GPUs: 1 on caoleqi-ROG-Strix-G16-G615LR-G615LR.
+[INFO] Client CPUS: 1, Client GPUs: 0.5
+[INFO] Number of concurrent clients: 2
+[INFO] Set random seed to 0
+[INFO] Malicious clients: [49, 97, 53, 5, 33, 65, 62, 51, 38, 61]
+[INFO] Attack type: all2one, Target class: 2
+[INFO] Loaded client data indices from data_splits/independent_v1_ff9465b67c288da4.pkl
+[INFO] Data partition: cache=/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/data_splits/independent_v1_ff9465b67c288da4.pkl; sha256=2401486481ecd8ac822b40aeef547ee077b968e549a2d23944b0bbce7b9be388
+[INFO] Loaded checkpoint from round 2000 with metrics: {'test_clean_samples': 10000, 'test_clean_loss': 0.28185946607589724, 'test_clean_acc': 0.9227}
+[INFO] Initial checkpoint: /home/caoleqi/AdaCao/毕业设计/BackFed-Sever/checkpoints/CIFAR10_a3fl_aligned_seed_0/resnet18_round_2000_dir_0.9.pth; sha256=e6d0761927dbbed77205a34898cc5b5ce279a8b4e7e082d6eb0b06547edd31d1
+[INFO] Initializing client manager...
+[INFO] Loaded benign client class: BenignClient
+[INFO] Loaded malicious client class: MaliciousClient
+[INFO] ClientManager: Attack is enabled, initialize rounds selection with multi-shot poison scheme and multi-adversary selection scheme
+[INFO] Loaded shared client schedule: /home/caoleqi/AdaCao/毕业设计/BackFed-Sever/client_schedules/cifar10_pool0_round1_f1d9f8d27e91.json; sha256=a20acf8837ea52e424282e12df0dc93dca22cbe1f7ea0bc44dac5021a17e8921
+[INFO] Initialized UnweightedFedAvg server with eta=1.0
+[INFO] ============================== POISONING ROUND: 2001 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_malicious_client.MaliciousClient'>: [53]
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [81, 9, 34, 16, 72, 66, 69, 92, 54]
+[INFO] Clients training time: 89.98 seconds
+[INFO] Client 81 has weight diff norm 0.0562
+[INFO] Client 9 has weight diff norm 0.3412
+[INFO] Client 34 has weight diff norm 0.0614
+[INFO] Client 16 has weight diff norm 0.0633
+[INFO] Client 72 has weight diff norm 0.0547
+[INFO] Client 66 has weight diff norm 0.0749
+[INFO] Client 69 has weight diff norm 0.0975
+[INFO] Client 92 has weight diff norm 0.0307
+[INFO] Client 54 has weight diff norm 0.0418
+[INFO] Client 53 has weight diff norm 0.5985
+[INFO] Server aggregate time: 0.05 seconds
+[INFO] Server fit time: 90.03 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 2.34 seconds
+[INFO] Round 2001 completed in 92.38 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.2819
+    test_clean_acc: 92.20% (9220/10000)
+    test_backdoor_loss: 1.1861
+    test_backdoor_acc: 58.48% (5263/9000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.0160
+    train_clean_acc: 99.97%
+    train_backdoor_loss: 0.1047
+    train_backdoor_acc: 98.55%
+
+[INFO] ============================== POISONING ROUND: 2002 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_malicious_client.MaliciousClient'>: [5]
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [13, 71, 3, 55, 63, 86, 0, 99, 66]

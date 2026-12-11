@@ -1,0 +1,6 @@
+- atk_config.data_poison_method=pattern
+- atk_config.model_poison_method=neurotoxin
+- num_rounds=1100
+- num_workers=0
+- progress_bar=False
+- dir_tag=neurotoxin_seed0_attack100_recovery1000

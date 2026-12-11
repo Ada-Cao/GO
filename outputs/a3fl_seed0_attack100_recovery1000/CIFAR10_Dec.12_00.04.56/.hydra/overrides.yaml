@@ -1,0 +1,5 @@
+- atk_config.data_poison_method=a3fl
+- atk_config.model_poison_method=base
+- num_rounds=1100
+- num_workers=0
+- dir_tag=a3fl_seed0_attack100_recovery1000
