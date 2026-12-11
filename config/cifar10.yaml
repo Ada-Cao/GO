@@ -1,0 +1,151 @@
+---
+# *Default configuration to simplify experiment setup
+defaults:
+  - base # Inherit from base config
+  - atk_config: cifar10_multishot
+  - _self_ # This ensures your config overrides the base config
+
+# *Aggregator
+aggregator: unweighted_fedavg
+seed: 0 # Match the clean pretraining profile and its data partition
+baseline_checkpoint_path: checkpoints/CIFAR10_a3fl_aligned_seed_${seed}/resnet18_round_2000_dir_${alpha}.pth
+checkpoint: ${baseline_checkpoint_path}
+expected_checkpoint_round: 2000 # Reject accidental resume from a different round
+
+# Save the actual global model and trigger under each run's checkpoints/.
+# The final executed round is always saved, including shortened runs.
+save_round_snapshots: True
+snapshot_rounds:
+  - ${atk_config.poison_end_round}
+
+# *Specify if the attack is enabled
+no_attack: False
+
+# Persist the complete attack/recovery horizon, independent of attack method.
+client_selection_seed: 1
+client_schedule:
+  enabled: True # Used for multi-shot, multi-adversary experiments
+  directory: client_schedules
+  path: null # Set an existing JSON path to require that particular schedule
+  start_round: 2001
+  num_rounds: 1100
+
+# *Training mode
+training_mode: parallel # Choose from [parallel, sequential]
+
+# *Debug mode (Not works for non-IID datasets (FEMNIST, REDDIT, SENTIMENT140))
+debug: False
+debug_fraction_data: 0.1 # Only use a portion of the data in debug mode
+deterministic: True # Match the A3FL reference's cuDNN reproducibility settings
+
+# *Resource configuration for each client
+cuda_visible_devices: ${oc.env:CUDA_VISIBLE_DEVICES,0} # Select server GPUs via env; default to GPU 0
+num_cpus: 1
+num_gpus: 0.5
+
+# *Simulation configuration
+num_rounds: 1100 # Resume round 2000: attack 2001-2100, then observe through 3100
+num_clients: 100
+num_clients_per_round: 10
+federated_evaluation: False # Whether to perform federated evaluation (evaluate global model on client's validation set)
+federated_val_split: 0.0 # Validation split for each client's dataset (should be > 0 if federated evaluation is True)
+
+# *Dataset distribution configuration
+dataset: CIFAR10 # CIFAR10, CIFAR100, TinyImageNet, MNIST
+datapath: data
+task: classification
+partitioner: dirichlet # Choose from [uniform, dirichlet]
+alpha: 0.9 # Dirichlet distribution parameter
+partition_seed: ${seed} # Keep the data split identical across methods and attacker counts
+normalize: True # Normalize the dataset
+
+# *Model configuration
+model: ResNet18
+num_classes: 10
+
+# *Test configuration
+test_batch_size: 2048
+num_workers: 6 # Number of workers for dataloader
+pin_memory: True
+test_every: 1 # Test every x rounds
+
+# *Default local training configuration (passed to clients during training)
+client_config:
+  # Training configuration
+  local_epochs: 2
+  batch_size: 64
+  mixed_precision: False
+  optimizer: sgd # Choose from the key in optimizer section below. Will be overridden to store DictConfig in client_optimizer_config
+  lr: 0.002 # A3FL reference get_lr(): shared by benign/malicious late-stage clients
+  weight_decay: 5e-4
+  label_smoothing: 0.001 # Reference local-model loss; trigger/adv-model CE stays unsmoothed
+
+########################################################
+# *Aggregator configuration (overrides base.yaml)
+aggregator_config:  
+  unweighted_fedavg:
+    _target_: backfed.servers.UnweightedFedAvgServer
+    eta: 1.0 # A3FL reference implementation; checkpoint path above remains explicit
+
+  robustlr:
+    _target_: backfed.servers.RobustLRServer
+    robustLR_threshold: 4
+    eta: 0.5
+
+  norm_clipping:
+    _target_: backfed.servers.NormClippingServer
+    clipping_norm: 1.0
+    eta: 0.5
+
+  weakdp:
+    _target_: backfed.servers.WeakDPServer
+    std_dev: 0.025
+    clipping_norm: 3.0
+    eta: 0.5
+
+  crfl:
+    _target_: backfed.servers.CRFLServer
+    strategy: unweighted_fedavg
+    std_dev: 0.025
+    clipping_norm: 3.0
+    eta: 0.5
+    test_sigma: 0.025
+    N_m: 100
+  
+  krum:
+    _target_: backfed.servers.KrumServer
+    eta: 0.5
+    
+  multi_krum:
+    _target_: backfed.servers.MultiKrumServer
+    oracle: False # If true, we assume the number of malicious clients is known
+    num_malicious_clients: 2 
+    eta: 0.5
+
+  bulyan:
+    _target_: backfed.servers.BulyanServer
+    oracle: False # If true, we assume the number of malicious clients is known
+    num_malicious_clients: 2 # Number of malicious clients to tolerate
+  
+  ad_multi_krum:
+    _target_: backfed.servers.ADMultiKrumServer # Multi-krum initialized as AnomalyDetectionServer
+    eta: 0.5
+  
+  alignins:
+    _target_: backfed.servers.AlignInsServer
+    sparsity: 0.3
+    lambda_s: 1.0
+    lambda_c: 1.0
+    eta: 0.5
+
+  snowball:
+    _target_: backfed.servers.SnowballServer
+    ct: 2  # Cluster threshold
+    vae_initial_epochs: 450  # Initial VAE training epochs (450)
+    vae_tuning_epochs: 50  # VAE tuning epochs (50)
+    vae_latent_dim: 64  # Latent dimension
+    vae_hidden_dim: 256  # Hidden dimension
+    vae_threshold: 0.5  # Threshold for benign set size
+    vae_step: 0.1  # Step size for iterative expansion (1 client per step)
+    warmup_rounds: 0  # Warmup rounds for CIFAR-10 (reference uses 100 but we evaluate on pretrained model)
+    eta: 0.5

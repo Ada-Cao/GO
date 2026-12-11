@@ -1,0 +1,59 @@
+---
+# Match the reference's clean-training hyperparameters, keeping BackFed's
+# independent Dirichlet partitioner and full-state client initialization.
+# This is hyperparameter alignment, not a bitwise reproduction of A3FL.
+defaults:
+  - cifar10
+  - _self_
+
+no_attack: True
+client_selection_seed: null # Keep the clean pretraining seed convention
+client_schedule:
+  enabled: False
+checkpoint: null
+pretrain_model_path: null
+expected_checkpoint_round: null
+num_rounds: 2000
+seed: 0
+partition_seed: ${seed}
+deterministic: True
+num_clients: 100
+num_clients_per_round: 10
+partitioner: dirichlet
+alpha: 0.9
+federated_val_split: 0.0
+test_batch_size: 1024
+num_workers: 0
+
+aggregator: unweighted_fedavg
+aggregator_config:
+  unweighted_fedavg:
+    eta: 1.0
+
+client_config:
+  local_epochs: 2
+  batch_size: 64
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  label_smoothing: 0.001
+  mixed_precision: False
+  lr_schedule:
+    name: a3fl_clean
+    target_lr: 0.02
+    # Keep the original schedule when shortening a run for a smoke check.
+    total_rounds: 2000
+
+# Store the actual round's model with config and partition digest. The legacy
+# save_checkpoint option stores best-ACC weights under the current round number.
+save_checkpoint: False
+save_model: False
+save_checkpoint_rounds: []
+save_round_snapshots: True
+snapshot_rounds: [200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 1900, 2000]
+# Publish only the actual clean round-2000 snapshot to the common attack input.
+# Short smoke runs never create or replace this baseline.
+pretrain_export_round: 2000
+pretrain_export_path: ${baseline_checkpoint_path}
+save_logging: csv
+dir_tag: a3fl_aligned_clean_seed_${seed}
