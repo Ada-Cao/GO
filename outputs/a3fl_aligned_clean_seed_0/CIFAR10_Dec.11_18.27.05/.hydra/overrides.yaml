@@ -1,0 +1,3 @@
+- training_mode=parallel
+- num_workers=0
+- progress_bar=False

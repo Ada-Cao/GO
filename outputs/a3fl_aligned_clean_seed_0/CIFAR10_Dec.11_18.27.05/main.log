@@ -1,0 +1,103 @@
+[INFO] Local Ray node address: 127.0.0.1
+[INFO] Date: 2026-12-11 | PyTorch 2.7.1+cu128
+[INFO] Total CPUs: 64, Total GPUs: 1 on gpu24.
+[INFO] Client CPUS: 1, Client GPUs: 0.5
+[INFO] Number of concurrent clients: 2
+[INFO] Set random seed to 0
+[ERROR] Error: Error in call to target 'backfed.servers.fedavg_server.UnweightedFedAvgServer':
+URLError(TimeoutError(110, 'Connection timed out'))
+full_key: aggregator_config.unweighted_fedavg
+Traceback (most recent call last):
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 1361, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1351, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1397, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1346, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1106, in _send_output
+    self.send(msg)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1044, in send
+    self.connect()
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1516, in connect
+    super().connect()
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/http/client.py", line 1010, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+TimeoutError: [Errno 110] Connection timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 129, in _call_target
+    result = _target_(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/backfed/servers/fedavg_server.py", line 47, in __init__
+    super(UnweightedFedAvgServer, self).__init__(server_config, server_type, **kwargs)
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/backfed/servers/base_server.py", line 75, in __init__
+    self._prepare_dataset()
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/backfed/servers/base_server.py", line 228, in _prepare_dataset
+    self.trainset, self.client_data_indices, self.secret_dataset_indices, self.testset = self.fl_dataloader.prepare_dataset()
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/backfed/datasets/fl_dataloader.py", line 218, in prepare_dataset
+    self.load_dataset(dataset_name=self.config["dataset"].upper())
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/backfed/datasets/fl_dataloader.py", line 137, in load_dataset
+    self.trainset = datasets.CIFAR10(datapath, train=True, download=True,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/torchvision/datasets/cifar.py", line 66, in __init__
+    self.download()
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/torchvision/datasets/cifar.py", line 139, in download
+    download_and_extract_archive(self.url, self.root, filename=self.filename, md5=self.tgz_md5)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/torchvision/datasets/utils.py", line 391, in download_and_extract_archive
+    download_url(url, download_root, filename, md5)
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/torchvision/datasets/utils.py", line 121, in download_url
+    url = _get_redirect_url(url, max_hops=max_redirect_hops)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/torchvision/datasets/utils.py", line 66, in _get_redirect_url
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 1404, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/urllib/request.py", line 1364, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 110] Connection timed out>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/seu_share/home/zhouqiang/213221298/backfed-sever/main.py", line 32, in main
+    server : BaseServer = instantiate(config.aggregator_config[aggregator], server_config=config, _recursive_=False)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 251, in instantiate
+    return _instantiate_impl(config, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 299, in _instantiate_impl
+    return instantiate_node(
+           ^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 420, in instantiate_node
+    return _call_target(_target_, partial, args, kwargs, full_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/seu_share/home/zhouqiang/213221298/.conda/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 138, in _call_target
+    raise InstantiationException(_with_full_key(msg, full_key)) from e
+hydra.errors.InstantiationException: Error in call to target 'backfed.servers.fedavg_server.UnweightedFedAvgServer':
+URLError(TimeoutError(110, 'Connection timed out'))
+full_key: aggregator_config.unweighted_fedavg
+
