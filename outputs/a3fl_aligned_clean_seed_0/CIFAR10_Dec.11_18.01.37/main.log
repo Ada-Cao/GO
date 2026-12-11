@@ -1,0 +1,2034 @@
+[INFO] Failed to auto-detect TPU type.
+[INFO] Failed to configure TPU pod. Got: tpu_name: None, worker_id: None, accelerator_type: None
+[INFO] Local Ray node address: 127.0.0.1
+[INFO] Date: 2026-12-11 | PyTorch 2.7.1+cu128
+[INFO] Total CPUs: 24, Total GPUs: 1 on caoleqi-ROG-Strix-G16-G615LR-G615LR.
+[INFO] Client CPUS: 1, Client GPUs: 0.5
+[INFO] Number of concurrent clients: 2
+[INFO] Set random seed to 0
+[INFO] Loaded client data indices from data_splits/independent_v1_ff9465b67c288da4.pkl
+[INFO] Data partition: cache=/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/data_splits/independent_v1_ff9465b67c288da4.pkl; sha256=2401486481ecd8ac822b40aeef547ee077b968e549a2d23944b0bbce7b9be388
+[INFO] Initializing client manager...
+[INFO] Loaded benign client class: BenignClient
+[INFO] No attack mode enabled, malicious client class set to None
+[INFO] ClientManager: No attack, initialize rounds selection for benign clients
+[INFO] Initialized UnweightedFedAvg server with eta=1.0
+[INFO] ============================== TRAINING ROUND: 1 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [5, 18, 65, 42, 99, 75, 0, 7, 64, 91]
+[INFO] Clients training time: 5.90 seconds
+[INFO] Client 5 has weight diff norm 1.8648
+[INFO] Client 18 has weight diff norm 2.7121
+[INFO] Client 65 has weight diff norm 2.8001
+[INFO] Client 42 has weight diff norm 1.7347
+[INFO] Client 75 has weight diff norm 1.2127
+[INFO] Client 99 has weight diff norm 1.6971
+[INFO] Client 7 has weight diff norm 1.0569
+[INFO] Client 0 has weight diff norm 1.5642
+[INFO] Client 64 has weight diff norm 1.8251
+[INFO] Client 91 has weight diff norm 1.8023
+[INFO] Server aggregate time: 0.06 seconds
+[INFO] Server fit time: 5.96 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.29 seconds
+[INFO] Round 1 completed in 7.26 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 2.3554
+    test_clean_acc: 10.77% (1077/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.7845
+    train_clean_acc: 37.94%
+    train_lr: 0.0100
+
+[INFO] ============================== TRAINING ROUND: 2 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [83, 95, 59, 81, 76, 60, 72, 70, 92, 54]
+[INFO] Clients training time: 2.12 seconds
+[INFO] Client 83 has weight diff norm 1.3902
+[INFO] Client 95 has weight diff norm 1.7795
+[INFO] Client 59 has weight diff norm 1.5825
+[INFO] Client 81 has weight diff norm 1.3343
+[INFO] Client 76 has weight diff norm 1.0416
+[INFO] Client 60 has weight diff norm 2.3142
+[INFO] Client 72 has weight diff norm 1.0785
+[INFO] Client 70 has weight diff norm 1.5541
+[INFO] Client 92 has weight diff norm 0.8661
+[INFO] Client 54 has weight diff norm 1.0152
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.14 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 2 completed in 3.25 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 2.3122
+    test_clean_acc: 17.28% (1728/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.7826
+    train_clean_acc: 38.06%
+    train_lr: 0.0100
+
+[INFO] ============================== TRAINING ROUND: 3 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [89, 68, 80, 40, 71, 63, 17, 56, 27, 69]
+[INFO] Clients training time: 2.44 seconds
+[INFO] Client 89 has weight diff norm 1.2557
+[INFO] Client 68 has weight diff norm 2.0181
+[INFO] Client 40 has weight diff norm 1.3617
+[INFO] Client 80 has weight diff norm 1.7624
+[INFO] Client 63 has weight diff norm 0.8042
+[INFO] Client 71 has weight diff norm 1.5452
+[INFO] Client 56 has weight diff norm 1.2330
+[INFO] Client 17 has weight diff norm 1.5465
+[INFO] Client 27 has weight diff norm 1.2087
+[INFO] Client 69 has weight diff norm 2.5431
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.46 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.31 seconds
+[INFO] Round 3 completed in 3.77 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 2.2469
+    test_clean_acc: 19.73% (1973/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.6222
+    train_clean_acc: 44.50%
+    train_lr: 0.0100
+
+[INFO] ============================== TRAINING ROUND: 4 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [39, 61, 93, 50, 59, 58, 11, 83, 7, 99]
+[INFO] Clients training time: 2.57 seconds
+[INFO] Client 61 has weight diff norm 1.4891
+[INFO] Client 39 has weight diff norm 1.6474
+[INFO] Client 50 has weight diff norm 1.4846
+[INFO] Client 93 has weight diff norm 1.9023
+[INFO] Client 59 has weight diff norm 1.3788
+[INFO] Client 58 has weight diff norm 1.4591
+[INFO] Client 11 has weight diff norm 0.8244
+[INFO] Client 83 has weight diff norm 1.2221
+[INFO] Client 7 has weight diff norm 0.7885
+[INFO] Client 99 has weight diff norm 1.2786
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.59 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 4 completed in 3.67 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.8261
+    test_clean_acc: 30.48% (3048/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.5887
+    train_clean_acc: 44.31%
+    train_lr: 0.0100
+
+[INFO] ============================== TRAINING ROUND: 5 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [84, 26, 97, 98, 90, 88, 28, 99, 77, 51]
+[INFO] Clients training time: 2.42 seconds
+[INFO] Client 26 has weight diff norm 0.9038
+[INFO] Client 84 has weight diff norm 1.5017
+[INFO] Client 97 has weight diff norm 1.1652
+[INFO] Client 98 has weight diff norm 1.5215
+[INFO] Client 90 has weight diff norm 1.2109
+[INFO] Client 88 has weight diff norm 1.1029
+[INFO] Client 28 has weight diff norm 1.0942
+[INFO] Client 99 has weight diff norm 0.9989
+[INFO] Client 77 has weight diff norm 0.8958
+[INFO] Client 51 has weight diff norm 1.3392
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.44 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 5 completed in 3.52 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.7674
+    test_clean_acc: 31.45% (3145/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.4804
+    train_clean_acc: 45.77%
+    train_lr: 0.0100
+
+[INFO] ============================== TRAINING ROUND: 6 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [68, 4, 6, 17, 75, 10, 73, 43, 65, 36]
+[INFO] Clients training time: 2.54 seconds
+[INFO] Client 4 has weight diff norm 1.3652
+[INFO] Client 68 has weight diff norm 1.6023
+[INFO] Client 6 has weight diff norm 0.7093
+[INFO] Client 17 has weight diff norm 1.2713
+[INFO] Client 75 has weight diff norm 0.9320
+[INFO] Client 10 has weight diff norm 1.2334
+[INFO] Client 43 has weight diff norm 0.8695
+[INFO] Client 73 has weight diff norm 1.6349
+[INFO] Client 36 has weight diff norm 0.9391
+[INFO] Client 65 has weight diff norm 2.2747
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.56 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 0.99 seconds
+[INFO] Round 6 completed in 3.55 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.7952
+    test_clean_acc: 35.15% (3515/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.4867
+    train_clean_acc: 47.09%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 7 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [70, 53, 21, 61, 74, 15, 41, 25, 13, 78]
+[INFO] Clients training time: 2.35 seconds
+[INFO] Client 70 has weight diff norm 1.1802
+[INFO] Client 53 has weight diff norm 0.9302
+[INFO] Client 21 has weight diff norm 0.7563
+[INFO] Client 61 has weight diff norm 1.3253
+[INFO] Client 74 has weight diff norm 0.8887
+[INFO] Client 15 has weight diff norm 1.2346
+[INFO] Client 41 has weight diff norm 2.2096
+[INFO] Client 25 has weight diff norm 0.8166
+[INFO] Client 13 has weight diff norm 0.7160
+[INFO] Client 78 has weight diff norm 1.4302
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.37 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.07 seconds
+[INFO] Round 7 completed in 3.44 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.6516
+    test_clean_acc: 38.28% (3828/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.5099
+    train_clean_acc: 45.40%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 8 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [18, 7, 37, 45, 61, 15, 93, 84, 21, 82]
+[INFO] Clients training time: 2.62 seconds
+[INFO] Client 7 has weight diff norm 0.7053
+[INFO] Client 18 has weight diff norm 1.9493
+[INFO] Client 37 has weight diff norm 1.2509
+[INFO] Client 45 has weight diff norm 0.8905
+[INFO] Client 61 has weight diff norm 1.2578
+[INFO] Client 15 has weight diff norm 1.2033
+[INFO] Client 93 has weight diff norm 1.7763
+[INFO] Client 84 has weight diff norm 1.5803
+[INFO] Client 21 has weight diff norm 0.7833
+[INFO] Client 82 has weight diff norm 1.4318
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.64 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.11 seconds
+[INFO] Round 8 completed in 3.75 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.6705
+    test_clean_acc: 35.58% (3558/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.4421
+    train_clean_acc: 46.90%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 9 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [80, 36, 52, 55, 56, 26, 66, 3, 32, 59]
+[INFO] Clients training time: 2.27 seconds
+[INFO] Client 36 has weight diff norm 0.9339
+[INFO] Client 80 has weight diff norm 1.2768
+[INFO] Client 55 has weight diff norm 0.9338
+[INFO] Client 52 has weight diff norm 1.1792
+[INFO] Client 56 has weight diff norm 0.8469
+[INFO] Client 26 has weight diff norm 0.9301
+[INFO] Client 3 has weight diff norm 0.8388
+[INFO] Client 66 has weight diff norm 1.0446
+[INFO] Client 32 has weight diff norm 0.9263
+[INFO] Client 59 has weight diff norm 1.2490
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.29 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.12 seconds
+[INFO] Round 9 completed in 3.42 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.7118
+    test_clean_acc: 38.15% (3815/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.4016
+    train_clean_acc: 50.06%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 10 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [0, 26, 95, 61, 71, 69, 34, 98, 24, 25]
+[INFO] Clients training time: 2.53 seconds
+[INFO] Client 26 has weight diff norm 1.0493
+[INFO] Client 0 has weight diff norm 1.0285
+[INFO] Client 61 has weight diff norm 1.2627
+[INFO] Client 95 has weight diff norm 1.2655
+[INFO] Client 69 has weight diff norm 1.4067
+[INFO] Client 71 has weight diff norm 1.3913
+[INFO] Client 34 has weight diff norm 0.7040
+[INFO] Client 98 has weight diff norm 1.4435
+[INFO] Client 24 has weight diff norm 1.2940
+[INFO] Client 25 has weight diff norm 1.0396
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.54 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 0.98 seconds
+[INFO] Round 10 completed in 3.52 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.6213
+    test_clean_acc: 40.55% (4055/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.3515
+    train_clean_acc: 52.45%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 11 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [17, 44, 92, 85, 6, 64, 18, 80, 31, 2]
+[INFO] Clients training time: 2.42 seconds
+[INFO] Client 17 has weight diff norm 1.2314
+[INFO] Client 44 has weight diff norm 1.2189
+[INFO] Client 92 has weight diff norm 0.6252
+[INFO] Client 85 has weight diff norm 1.1124
+[INFO] Client 6 has weight diff norm 0.6938
+[INFO] Client 64 has weight diff norm 1.1301
+[INFO] Client 18 has weight diff norm 1.8872
+[INFO] Client 80 has weight diff norm 1.5404
+[INFO] Client 31 has weight diff norm 0.8580
+[INFO] Client 2 has weight diff norm 1.4229
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.44 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.22 seconds
+[INFO] Round 11 completed in 3.66 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.7580
+    test_clean_acc: 35.76% (3576/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.3443
+    train_clean_acc: 52.08%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 12 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [43, 63, 68, 46, 97, 6, 71, 92, 85, 2]
+[INFO] Clients training time: 2.46 seconds
+[INFO] Client 63 has weight diff norm 0.9003
+[INFO] Client 43 has weight diff norm 0.8451
+[INFO] Client 46 has weight diff norm 1.0147
+[INFO] Client 68 has weight diff norm 1.3976
+[INFO] Client 6 has weight diff norm 0.7886
+[INFO] Client 97 has weight diff norm 1.1288
+[INFO] Client 92 has weight diff norm 0.5966
+[INFO] Client 71 has weight diff norm 1.4329
+[INFO] Client 85 has weight diff norm 1.0618
+[INFO] Client 2 has weight diff norm 1.1161
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.48 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.06 seconds
+[INFO] Round 12 completed in 3.54 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.5420
+    test_clean_acc: 43.41% (4341/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2954
+    train_clean_acc: 54.49%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 13 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [22, 59, 87, 75, 58, 16, 67, 18, 40, 12]
+[INFO] Clients training time: 2.37 seconds
+[INFO] Client 22 has weight diff norm 0.9757
+[INFO] Client 59 has weight diff norm 1.2095
+[INFO] Client 75 has weight diff norm 0.8517
+[INFO] Client 87 has weight diff norm 0.8465
+[INFO] Client 16 has weight diff norm 0.9804
+[INFO] Client 58 has weight diff norm 1.2367
+[INFO] Client 67 has weight diff norm 1.0106
+[INFO] Client 18 has weight diff norm 2.0326
+[INFO] Client 40 has weight diff norm 0.8029
+[INFO] Client 12 has weight diff norm 0.9535
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.39 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.05 seconds
+[INFO] Round 13 completed in 3.44 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.6272
+    test_clean_acc: 42.25% (4225/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2842
+    train_clean_acc: 54.54%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 14 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [17, 94, 8, 30, 20, 55, 96, 64, 27, 98]
+[INFO] Clients training time: 2.38 seconds
+[INFO] Client 94 has weight diff norm 0.7333
+[INFO] Client 17 has weight diff norm 1.1927
+[INFO] Client 8 has weight diff norm 1.3359
+[INFO] Client 30 has weight diff norm 1.1571
+[INFO] Client 20 has weight diff norm 0.8704
+[INFO] Client 55 has weight diff norm 1.0436
+[INFO] Client 96 has weight diff norm 1.0406
+[INFO] Client 64 has weight diff norm 1.1862
+[INFO] Client 27 has weight diff norm 0.9213
+[INFO] Client 98 has weight diff norm 1.4663
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.39 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.04 seconds
+[INFO] Round 14 completed in 3.44 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.4834
+    test_clean_acc: 43.82% (4382/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2238
+    train_clean_acc: 55.85%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 15 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [60, 22, 88, 83, 8, 9, 56, 12, 95, 79]
+[INFO] Clients training time: 2.32 seconds
+[INFO] Client 22 has weight diff norm 0.8659
+[INFO] Client 60 has weight diff norm 2.6449
+[INFO] Client 83 has weight diff norm 0.8532
+[INFO] Client 88 has weight diff norm 1.0234
+[INFO] Client 9 has weight diff norm 1.8842
+[INFO] Client 8 has weight diff norm 1.3540
+[INFO] Client 56 has weight diff norm 0.8946
+[INFO] Client 12 has weight diff norm 1.0082
+[INFO] Client 79 has weight diff norm 0.9916
+[INFO] Client 95 has weight diff norm 1.2305
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.34 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.07 seconds
+[INFO] Round 15 completed in 3.41 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.6045
+    test_clean_acc: 39.29% (3929/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2741
+    train_clean_acc: 54.48%
+    train_lr: 0.0101
+
+[INFO] ============================== TRAINING ROUND: 16 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [36, 12, 4, 59, 6, 5, 54, 80, 23, 33]
+[INFO] Clients training time: 2.42 seconds
+[INFO] Client 12 has weight diff norm 1.0481
+[INFO] Client 36 has weight diff norm 0.9241
+[INFO] Client 4 has weight diff norm 1.5320
+[INFO] Client 59 has weight diff norm 1.1786
+[INFO] Client 6 has weight diff norm 0.7568
+[INFO] Client 5 has weight diff norm 1.0767
+[INFO] Client 54 has weight diff norm 0.8255
+[INFO] Client 80 has weight diff norm 1.3898
+[INFO] Client 23 has weight diff norm 1.0451
+[INFO] Client 33 has weight diff norm 1.2404
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.44 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.15 seconds
+[INFO] Round 16 completed in 3.59 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3778
+    test_clean_acc: 47.97% (4797/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2624
+    train_clean_acc: 54.80%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 17 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [14, 41, 56, 61, 32, 96, 2, 85, 12, 95]
+[INFO] Clients training time: 2.51 seconds
+[INFO] Client 14 has weight diff norm 1.3729
+[INFO] Client 41 has weight diff norm 2.6270
+[INFO] Client 56 has weight diff norm 0.9058
+[INFO] Client 61 has weight diff norm 1.3033
+[INFO] Client 32 has weight diff norm 0.9745
+[INFO] Client 96 has weight diff norm 1.0017
+[INFO] Client 2 has weight diff norm 1.4425
+[INFO] Client 85 has weight diff norm 1.2077
+[INFO] Client 12 has weight diff norm 1.1001
+[INFO] Client 95 has weight diff norm 1.2358
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.52 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.03 seconds
+[INFO] Round 17 completed in 3.56 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.4149
+    test_clean_acc: 48.08% (4808/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.3187
+    train_clean_acc: 52.64%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 18 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [52, 35, 93, 2, 20, 38, 59, 15, 14, 30]
+[INFO] Clients training time: 2.56 seconds
+[INFO] Client 35 has weight diff norm 0.9887
+[INFO] Client 52 has weight diff norm 1.3333
+[INFO] Client 2 has weight diff norm 1.3169
+[INFO] Client 93 has weight diff norm 1.7183
+[INFO] Client 20 has weight diff norm 0.8128
+[INFO] Client 38 has weight diff norm 1.1895
+[INFO] Client 59 has weight diff norm 1.1933
+[INFO] Client 15 has weight diff norm 1.2773
+[INFO] Client 14 has weight diff norm 1.2772
+[INFO] Client 30 has weight diff norm 1.1479
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.57 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 18 completed in 3.68 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3587
+    test_clean_acc: 49.34% (4934/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.2232
+    train_clean_acc: 56.56%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 19 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [88, 39, 11, 48, 16, 17, 53, 40, 58, 95]
+[INFO] Clients training time: 2.35 seconds
+[INFO] Client 88 has weight diff norm 0.9916
+[INFO] Client 39 has weight diff norm 1.2650
+[INFO] Client 11 has weight diff norm 0.6222
+[INFO] Client 48 has weight diff norm 0.7375
+[INFO] Client 16 has weight diff norm 0.9660
+[INFO] Client 17 has weight diff norm 1.2246
+[INFO] Client 53 has weight diff norm 0.8542
+[INFO] Client 40 has weight diff norm 0.9129
+[INFO] Client 58 has weight diff norm 1.3117
+[INFO] Client 95 has weight diff norm 1.2120
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.36 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.26 seconds
+[INFO] Round 19 completed in 3.63 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3049
+    test_clean_acc: 51.62% (5162/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1445
+    train_clean_acc: 60.05%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 20 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [90, 92, 71, 48, 52, 96, 5, 85, 2, 91]
+[INFO] Clients training time: 2.40 seconds
+[INFO] Client 92 has weight diff norm 0.5883
+[INFO] Client 90 has weight diff norm 1.2250
+[INFO] Client 48 has weight diff norm 0.8486
+[INFO] Client 71 has weight diff norm 1.3854
+[INFO] Client 96 has weight diff norm 0.9910
+[INFO] Client 52 has weight diff norm 1.3410
+[INFO] Client 5 has weight diff norm 1.1221
+[INFO] Client 85 has weight diff norm 1.1073
+[INFO] Client 2 has weight diff norm 1.3960
+[INFO] Client 91 has weight diff norm 1.2131
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.42 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.03 seconds
+[INFO] Round 20 completed in 3.45 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3463
+    test_clean_acc: 51.47% (5147/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1209
+    train_clean_acc: 60.87%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 21 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [90, 89, 97, 77, 47, 56, 53, 82, 63, 35]
+[INFO] Clients training time: 2.32 seconds
+[INFO] Client 89 has weight diff norm 1.1836
+[INFO] Client 90 has weight diff norm 1.1733
+[INFO] Client 77 has weight diff norm 0.9086
+[INFO] Client 97 has weight diff norm 1.1441
+[INFO] Client 47 has weight diff norm 0.9290
+[INFO] Client 56 has weight diff norm 0.9633
+[INFO] Client 53 has weight diff norm 0.9316
+[INFO] Client 82 has weight diff norm 1.6275
+[INFO] Client 63 has weight diff norm 0.8317
+[INFO] Client 35 has weight diff norm 1.2121
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.34 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.14 seconds
+[INFO] Round 21 completed in 3.48 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3905
+    test_clean_acc: 47.54% (4754/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1917
+    train_clean_acc: 58.32%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 22 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [42, 69, 79, 48, 88, 62, 34, 46, 6, 85]
+[INFO] Clients training time: 2.46 seconds
+[INFO] Client 42 has weight diff norm 1.0847
+[INFO] Client 69 has weight diff norm 1.5502
+[INFO] Client 48 has weight diff norm 0.9202
+[INFO] Client 79 has weight diff norm 1.1474
+[INFO] Client 88 has weight diff norm 1.1733
+[INFO] Client 62 has weight diff norm 1.4986
+[INFO] Client 34 has weight diff norm 0.7409
+[INFO] Client 46 has weight diff norm 0.9438
+[INFO] Client 6 has weight diff norm 0.8676
+[INFO] Client 85 has weight diff norm 1.0361
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.47 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.01 seconds
+[INFO] Round 22 completed in 3.49 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3940
+    test_clean_acc: 50.48% (5048/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1856
+    train_clean_acc: 57.62%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 23 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [76, 38, 14, 71, 81, 20, 96, 6, 31, 83]
+[INFO] Clients training time: 2.30 seconds
+[INFO] Client 76 has weight diff norm 0.8182
+[INFO] Client 38 has weight diff norm 1.2079
+[INFO] Client 14 has weight diff norm 1.2673
+[INFO] Client 71 has weight diff norm 1.4383
+[INFO] Client 81 has weight diff norm 0.9877
+[INFO] Client 20 has weight diff norm 0.8021
+[INFO] Client 6 has weight diff norm 0.8080
+[INFO] Client 96 has weight diff norm 1.0312
+[INFO] Client 83 has weight diff norm 0.9959
+[INFO] Client 31 has weight diff norm 0.8786
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.31 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.09 seconds
+[INFO] Round 23 completed in 3.41 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.4829
+    test_clean_acc: 47.11% (4711/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0419
+    train_clean_acc: 62.88%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 24 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [17, 47, 38, 7, 15, 12, 95, 23, 31, 68]
+[INFO] Clients training time: 2.42 seconds
+[INFO] Client 47 has weight diff norm 0.9797
+[INFO] Client 17 has weight diff norm 1.3598
+[INFO] Client 7 has weight diff norm 0.7847
+[INFO] Client 38 has weight diff norm 1.2862
+[INFO] Client 12 has weight diff norm 1.2446
+[INFO] Client 15 has weight diff norm 1.2805
+[INFO] Client 23 has weight diff norm 1.2548
+[INFO] Client 95 has weight diff norm 1.3085
+[INFO] Client 31 has weight diff norm 0.8643
+[INFO] Client 68 has weight diff norm 1.4455
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.43 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.00 seconds
+[INFO] Round 24 completed in 3.43 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2801
+    test_clean_acc: 53.44% (5344/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0971
+    train_clean_acc: 61.34%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 25 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [22, 79, 20, 97, 26, 56, 15, 66, 71, 85]
+[INFO] Clients training time: 2.38 seconds
+[INFO] Client 22 has weight diff norm 1.0256
+[INFO] Client 79 has weight diff norm 1.0932
+[INFO] Client 20 has weight diff norm 0.8833
+[INFO] Client 97 has weight diff norm 1.2410
+[INFO] Client 26 has weight diff norm 1.0396
+[INFO] Client 56 has weight diff norm 0.8601
+[INFO] Client 66 has weight diff norm 1.0528
+[INFO] Client 15 has weight diff norm 1.3137
+[INFO] Client 85 has weight diff norm 1.1927
+[INFO] Client 71 has weight diff norm 1.4726
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.40 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.07 seconds
+[INFO] Round 25 completed in 3.47 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3614
+    test_clean_acc: 50.75% (5075/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0535
+    train_clean_acc: 62.65%
+    train_lr: 0.0102
+
+[INFO] ============================== TRAINING ROUND: 26 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [44, 13, 48, 15, 86, 68, 29, 57, 38, 71]
+[INFO] Clients training time: 2.62 seconds
+[INFO] Client 13 has weight diff norm 0.8908
+[INFO] Client 44 has weight diff norm 1.3641
+[INFO] Client 48 has weight diff norm 0.9177
+[INFO] Client 15 has weight diff norm 1.2622
+[INFO] Client 86 has weight diff norm 1.1109
+[INFO] Client 68 has weight diff norm 1.4630
+[INFO] Client 29 has weight diff norm 1.4026
+[INFO] Client 57 has weight diff norm 1.4753
+[INFO] Client 38 has weight diff norm 1.3677
+[INFO] Client 71 has weight diff norm 1.4229
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.64 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.09 seconds
+[INFO] Round 26 completed in 3.73 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2129
+    test_clean_acc: 54.72% (5472/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0411
+    train_clean_acc: 63.75%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 27 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [11, 9, 48, 3, 43, 14, 95, 99, 31, 96]
+[INFO] Clients training time: 2.36 seconds
+[INFO] Client 11 has weight diff norm 0.6300
+[INFO] Client 9 has weight diff norm 2.0079
+[INFO] Client 48 has weight diff norm 0.8236
+[INFO] Client 3 has weight diff norm 0.9243
+[INFO] Client 43 has weight diff norm 0.9369
+[INFO] Client 14 has weight diff norm 1.3803
+[INFO] Client 95 has weight diff norm 1.3361
+[INFO] Client 99 has weight diff norm 1.1519
+[INFO] Client 31 has weight diff norm 0.9185
+[INFO] Client 96 has weight diff norm 0.9684
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.37 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.18 seconds
+[INFO] Round 27 completed in 3.56 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2393
+    test_clean_acc: 54.23% (5423/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0494
+    train_clean_acc: 62.55%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 28 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [6, 32, 70, 97, 46, 84, 88, 93, 5, 24]
+[INFO] Clients training time: 2.65 seconds
+[INFO] Client 6 has weight diff norm 0.8180
+[INFO] Client 32 has weight diff norm 1.1514
+[INFO] Client 70 has weight diff norm 1.3980
+[INFO] Client 97 has weight diff norm 1.1656
+[INFO] Client 46 has weight diff norm 1.2241
+[INFO] Client 84 has weight diff norm 1.9666
+[INFO] Client 88 has weight diff norm 1.0868
+[INFO] Client 93 has weight diff norm 2.1526
+[INFO] Client 5 has weight diff norm 1.1508
+[INFO] Client 24 has weight diff norm 1.2472
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.67 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.15 seconds
+[INFO] Round 28 completed in 3.82 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2147
+    test_clean_acc: 55.11% (5511/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1196
+    train_clean_acc: 60.29%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 29 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [45, 11, 6, 17, 5, 34, 21, 35, 77, 1]
+[INFO] Clients training time: 2.30 seconds
+[INFO] Client 11 has weight diff norm 0.6839
+[INFO] Client 45 has weight diff norm 1.0793
+[INFO] Client 6 has weight diff norm 0.8049
+[INFO] Client 17 has weight diff norm 1.3273
+[INFO] Client 34 has weight diff norm 0.8517
+[INFO] Client 5 has weight diff norm 1.1236
+[INFO] Client 21 has weight diff norm 0.9321
+[INFO] Client 35 has weight diff norm 1.1064
+[INFO] Client 77 has weight diff norm 1.0445
+[INFO] Client 1 has weight diff norm 1.4443
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.32 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.07 seconds
+[INFO] Round 29 completed in 3.38 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1741
+    test_clean_acc: 57.53% (5753/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0262
+    train_clean_acc: 63.72%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 30 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [80, 56, 21, 65, 86, 98, 28, 15, 48, 0]
+[INFO] Clients training time: 2.59 seconds
+[INFO] Client 56 has weight diff norm 0.8714
+[INFO] Client 80 has weight diff norm 1.6627
+[INFO] Client 21 has weight diff norm 0.8955
+[INFO] Client 65 has weight diff norm 2.4262
+[INFO] Client 86 has weight diff norm 1.1100
+[INFO] Client 28 has weight diff norm 1.1918
+[INFO] Client 98 has weight diff norm 1.7033
+[INFO] Client 48 has weight diff norm 0.8493
+[INFO] Client 15 has weight diff norm 1.3578
+[INFO] Client 0 has weight diff norm 1.2386
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.61 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.19 seconds
+[INFO] Round 30 completed in 3.80 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2854
+    test_clean_acc: 54.11% (5411/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0768
+    train_clean_acc: 61.52%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 31 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [73, 21, 81, 58, 23, 80, 33, 87, 69, 93]
+[INFO] Clients training time: 2.66 seconds
+[INFO] Client 21 has weight diff norm 0.8336
+[INFO] Client 73 has weight diff norm 1.8078
+[INFO] Client 81 has weight diff norm 1.1859
+[INFO] Client 58 has weight diff norm 1.3850
+[INFO] Client 23 has weight diff norm 0.9994
+[INFO] Client 80 has weight diff norm 1.3251
+[INFO] Client 33 has weight diff norm 1.3626
+[INFO] Client 87 has weight diff norm 0.8253
+[INFO] Client 69 has weight diff norm 3.0282
+[INFO] Client 93 has weight diff norm 2.2397
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.68 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.06 seconds
+[INFO] Round 31 completed in 3.75 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3040
+    test_clean_acc: 53.79% (5379/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1012
+    train_clean_acc: 62.68%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 32 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [11, 40, 64, 58, 10, 50, 12, 91, 38, 86]
+[INFO] Clients training time: 2.26 seconds
+[INFO] Client 11 has weight diff norm 0.6829
+[INFO] Client 40 has weight diff norm 1.4513
+[INFO] Client 64 has weight diff norm 1.1812
+[INFO] Client 58 has weight diff norm 1.2082
+[INFO] Client 10 has weight diff norm 1.1824
+[INFO] Client 50 has weight diff norm 1.5707
+[INFO] Client 12 has weight diff norm 1.0724
+[INFO] Client 91 has weight diff norm 1.2921
+[INFO] Client 38 has weight diff norm 1.2183
+[INFO] Client 86 has weight diff norm 1.0340
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.28 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.13 seconds
+[INFO] Round 32 completed in 3.40 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2367
+    test_clean_acc: 55.54% (5554/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9975
+    train_clean_acc: 66.27%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 33 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [9, 0, 80, 85, 17, 53, 4, 83, 62, 70]
+[INFO] Clients training time: 2.45 seconds
+[INFO] Client 0 has weight diff norm 1.0825
+[INFO] Client 9 has weight diff norm 2.9513
+[INFO] Client 85 has weight diff norm 1.2251
+[INFO] Client 80 has weight diff norm 1.4731
+[INFO] Client 53 has weight diff norm 0.9448
+[INFO] Client 17 has weight diff norm 1.3351
+[INFO] Client 83 has weight diff norm 1.1181
+[INFO] Client 4 has weight diff norm 1.8692
+[INFO] Client 70 has weight diff norm 1.3524
+[INFO] Client 62 has weight diff norm 1.4936
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.47 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.22 seconds
+[INFO] Round 33 completed in 3.69 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2880
+    test_clean_acc: 51.31% (5131/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.1330
+    train_clean_acc: 60.38%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 34 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [20, 64, 19, 27, 61, 83, 80, 93, 34, 58]
+[INFO] Clients training time: 2.48 seconds
+[INFO] Client 20 has weight diff norm 0.9050
+[INFO] Client 64 has weight diff norm 1.3979
+[INFO] Client 27 has weight diff norm 1.0098
+[INFO] Client 19 has weight diff norm 1.2609
+[INFO] Client 83 has weight diff norm 1.0039
+[INFO] Client 61 has weight diff norm 1.5610
+[INFO] Client 80 has weight diff norm 1.2999
+[INFO] Client 93 has weight diff norm 2.1177
+[INFO] Client 34 has weight diff norm 0.8680
+[INFO] Client 58 has weight diff norm 1.3245
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.50 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.03 seconds
+[INFO] Round 34 completed in 3.53 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1057
+    test_clean_acc: 60.40% (6040/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9893
+    train_clean_acc: 65.73%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 35 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [29, 45, 77, 79, 72, 15, 53, 97, 39, 34]
+[INFO] Clients training time: 2.42 seconds
+[INFO] Client 45 has weight diff norm 1.0616
+[INFO] Client 29 has weight diff norm 1.5021
+[INFO] Client 77 has weight diff norm 1.0430
+[INFO] Client 79 has weight diff norm 1.0302
+[INFO] Client 72 has weight diff norm 0.9882
+[INFO] Client 15 has weight diff norm 1.4175
+[INFO] Client 53 has weight diff norm 1.0084
+[INFO] Client 97 has weight diff norm 1.1820
+[INFO] Client 39 has weight diff norm 1.4346
+[INFO] Client 34 has weight diff norm 0.7528
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.44 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.04 seconds
+[INFO] Round 35 completed in 3.48 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1197
+    test_clean_acc: 59.28% (5928/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9596
+    train_clean_acc: 66.08%
+    train_lr: 0.0103
+
+[INFO] ============================== TRAINING ROUND: 36 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [71, 2, 95, 42, 93, 34, 64, 65, 57, 13]
+[INFO] Clients training time: 2.61 seconds
+[INFO] Client 2 has weight diff norm 1.3637
+[INFO] Client 71 has weight diff norm 1.4677
+[INFO] Client 42 has weight diff norm 1.1599
+[INFO] Client 95 has weight diff norm 1.4247
+[INFO] Client 34 has weight diff norm 0.7755
+[INFO] Client 93 has weight diff norm 2.3914
+[INFO] Client 64 has weight diff norm 1.3756
+[INFO] Client 65 has weight diff norm 2.0262
+[INFO] Client 57 has weight diff norm 1.4187
+[INFO] Client 13 has weight diff norm 0.8253
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.62 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.05 seconds
+[INFO] Round 36 completed in 3.68 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0603
+    test_clean_acc: 61.75% (6175/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9992
+    train_clean_acc: 65.69%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 37 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [7, 54, 30, 21, 74, 56, 38, 11, 15, 84]
+[INFO] Clients training time: 2.27 seconds
+[INFO] Client 54 has weight diff norm 0.8750
+[INFO] Client 7 has weight diff norm 0.7846
+[INFO] Client 21 has weight diff norm 0.8670
+[INFO] Client 30 has weight diff norm 1.2670
+[INFO] Client 56 has weight diff norm 0.9457
+[INFO] Client 74 has weight diff norm 1.0982
+[INFO] Client 11 has weight diff norm 0.7314
+[INFO] Client 38 has weight diff norm 1.1652
+[INFO] Client 15 has weight diff norm 1.4214
+[INFO] Client 84 has weight diff norm 1.6565
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.29 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.07 seconds
+[INFO] Round 37 completed in 3.36 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1209
+    test_clean_acc: 57.86% (5786/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9343
+    train_clean_acc: 66.40%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 38 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [4, 12, 13, 36, 22, 1, 75, 47, 81, 28]
+[INFO] Clients training time: 2.23 seconds
+[INFO] Client 12 has weight diff norm 1.1493
+[INFO] Client 4 has weight diff norm 1.9484
+[INFO] Client 13 has weight diff norm 0.8015
+[INFO] Client 36 has weight diff norm 0.9555
+[INFO] Client 22 has weight diff norm 1.1308
+[INFO] Client 1 has weight diff norm 1.5562
+[INFO] Client 75 has weight diff norm 0.9917
+[INFO] Client 47 has weight diff norm 0.8913
+[INFO] Client 81 has weight diff norm 1.1859
+[INFO] Client 28 has weight diff norm 1.2285
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.25 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.19 seconds
+[INFO] Round 38 completed in 3.44 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0709
+    test_clean_acc: 61.20% (6120/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9871
+    train_clean_acc: 65.65%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 39 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [66, 69, 98, 78, 39, 76, 93, 44, 85, 36]
+[INFO] Clients training time: 2.62 seconds
+[INFO] Client 66 has weight diff norm 1.0678
+[INFO] Client 69 has weight diff norm 1.6663
+[INFO] Client 98 has weight diff norm 1.7191
+[INFO] Client 78 has weight diff norm 1.4130
+[INFO] Client 76 has weight diff norm 0.9369
+[INFO] Client 39 has weight diff norm 1.4796
+[INFO] Client 93 has weight diff norm 1.6935
+[INFO] Client 44 has weight diff norm 1.4616
+[INFO] Client 85 has weight diff norm 1.2756
+[INFO] Client 36 has weight diff norm 0.9658
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.63 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.12 seconds
+[INFO] Round 39 completed in 3.76 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1218
+    test_clean_acc: 58.52% (5852/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9238
+    train_clean_acc: 67.52%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 40 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [18, 85, 9, 53, 27, 34, 90, 52, 35, 80]
+[INFO] Clients training time: 2.49 seconds
+[INFO] Client 85 has weight diff norm 1.3988
+[INFO] Client 18 has weight diff norm 2.0045
+[INFO] Client 9 has weight diff norm 2.7343
+[INFO] Client 53 has weight diff norm 1.0427
+[INFO] Client 34 has weight diff norm 0.8152
+[INFO] Client 27 has weight diff norm 1.2248
+[INFO] Client 90 has weight diff norm 1.3365
+[INFO] Client 52 has weight diff norm 1.4304
+[INFO] Client 35 has weight diff norm 1.3518
+[INFO] Client 80 has weight diff norm 1.3218
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.51 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 40 completed in 3.62 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.3236
+    test_clean_acc: 51.87% (5187/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 1.0642
+    train_clean_acc: 62.64%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 41 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [91, 47, 96, 44, 94, 48, 26, 76, 7, 13]
+[INFO] Clients training time: 2.12 seconds
+[INFO] Client 47 has weight diff norm 0.9774
+[INFO] Client 91 has weight diff norm 1.3004
+[INFO] Client 96 has weight diff norm 1.2457
+[INFO] Client 44 has weight diff norm 1.5380
+[INFO] Client 94 has weight diff norm 0.8234
+[INFO] Client 48 has weight diff norm 0.9351
+[INFO] Client 26 has weight diff norm 1.1288
+[INFO] Client 76 has weight diff norm 0.9758
+[INFO] Client 7 has weight diff norm 0.9883
+[INFO] Client 13 has weight diff norm 0.9121
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.13 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.18 seconds
+[INFO] Round 41 completed in 3.31 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.2842
+    test_clean_acc: 53.75% (5375/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9027
+    train_clean_acc: 68.62%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 42 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [22, 35, 65, 46, 58, 72, 11, 1, 92, 9]
+[INFO] Clients training time: 2.40 seconds
+[INFO] Client 22 has weight diff norm 1.1108
+[INFO] Client 35 has weight diff norm 1.2962
+[INFO] Client 46 has weight diff norm 1.1291
+[INFO] Client 65 has weight diff norm 2.0227
+[INFO] Client 58 has weight diff norm 1.4732
+[INFO] Client 72 has weight diff norm 1.0358
+[INFO] Client 11 has weight diff norm 0.6716
+[INFO] Client 1 has weight diff norm 1.5818
+[INFO] Client 92 has weight diff norm 0.6493
+[INFO] Client 9 has weight diff norm 1.5745
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.42 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.21 seconds
+[INFO] Round 42 completed in 3.64 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.4919
+    test_clean_acc: 54.01% (5401/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8984
+    train_clean_acc: 68.89%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 43 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [95, 40, 18, 51, 26, 76, 16, 63, 9, 1]
+[INFO] Clients training time: 2.44 seconds
+[INFO] Client 40 has weight diff norm 1.1183
+[INFO] Client 95 has weight diff norm 1.4362
+[INFO] Client 51 has weight diff norm 1.4776
+[INFO] Client 18 has weight diff norm 1.9598
+[INFO] Client 26 has weight diff norm 1.2410
+[INFO] Client 76 has weight diff norm 0.9991
+[INFO] Client 63 has weight diff norm 0.9044
+[INFO] Client 16 has weight diff norm 1.1591
+[INFO] Client 9 has weight diff norm 1.6175
+[INFO] Client 1 has weight diff norm 1.3250
+[INFO] Server aggregate time: 0.19 seconds
+[INFO] Server fit time: 2.63 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 43 completed in 3.73 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0047
+    test_clean_acc: 62.99% (6299/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8953
+    train_clean_acc: 68.32%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 44 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [42, 44, 67, 6, 9, 39, 90, 24, 5, 94]
+[INFO] Clients training time: 2.64 seconds
+[INFO] Client 42 has weight diff norm 1.2283
+[INFO] Client 44 has weight diff norm 1.3073
+[INFO] Client 6 has weight diff norm 0.8611
+[INFO] Client 67 has weight diff norm 1.2021
+[INFO] Client 9 has weight diff norm 1.4216
+[INFO] Client 39 has weight diff norm 1.4201
+[INFO] Client 90 has weight diff norm 1.3231
+[INFO] Client 24 has weight diff norm 1.2617
+[INFO] Client 94 has weight diff norm 0.6939
+[INFO] Client 5 has weight diff norm 1.2297
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.66 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.13 seconds
+[INFO] Round 44 completed in 3.79 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0284
+    test_clean_acc: 62.32% (6232/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8427
+    train_clean_acc: 71.90%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 45 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [42, 49, 32, 99, 33, 86, 27, 97, 83, 96]
+[INFO] Clients training time: 2.34 seconds
+[INFO] Client 42 has weight diff norm 1.3156
+[INFO] Client 49 has weight diff norm 1.1109
+[INFO] Client 32 has weight diff norm 1.1426
+[INFO] Client 99 has weight diff norm 1.1997
+[INFO] Client 86 has weight diff norm 1.2560
+[INFO] Client 33 has weight diff norm 1.3526
+[INFO] Client 27 has weight diff norm 1.1910
+[INFO] Client 97 has weight diff norm 1.1736
+[INFO] Client 83 has weight diff norm 1.0583
+[INFO] Client 96 has weight diff norm 0.9295
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.36 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.06 seconds
+[INFO] Round 45 completed in 3.43 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9695
+    test_clean_acc: 64.98% (6498/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7911
+    train_clean_acc: 72.30%
+    train_lr: 0.0104
+
+[INFO] ============================== TRAINING ROUND: 46 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [35, 52, 65, 20, 2, 41, 21, 10, 84, 96]
+[INFO] Clients training time: 2.56 seconds
+[INFO] Client 35 has weight diff norm 1.1926
+[INFO] Client 52 has weight diff norm 1.4079
+[INFO] Client 20 has weight diff norm 0.8936
+[INFO] Client 65 has weight diff norm 2.1795
+[INFO] Client 2 has weight diff norm 1.3115
+[INFO] Client 41 has weight diff norm 1.5935
+[INFO] Client 21 has weight diff norm 0.8979
+[INFO] Client 10 has weight diff norm 1.3726
+[INFO] Client 84 has weight diff norm 1.8464
+[INFO] Client 96 has weight diff norm 1.0281
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.58 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.19 seconds
+[INFO] Round 46 completed in 3.77 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0828
+    test_clean_acc: 61.70% (6170/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8916
+    train_clean_acc: 68.57%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 47 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [54, 1, 15, 99, 68, 83, 11, 56, 14, 0]
+[INFO] Clients training time: 2.32 seconds
+[INFO] Client 54 has weight diff norm 0.8787
+[INFO] Client 1 has weight diff norm 1.4097
+[INFO] Client 99 has weight diff norm 1.0809
+[INFO] Client 15 has weight diff norm 1.3935
+[INFO] Client 83 has weight diff norm 1.0549
+[INFO] Client 68 has weight diff norm 1.4739
+[INFO] Client 11 has weight diff norm 0.6981
+[INFO] Client 56 has weight diff norm 0.9633
+[INFO] Client 14 has weight diff norm 1.4715
+[INFO] Client 0 has weight diff norm 1.0340
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.34 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.16 seconds
+[INFO] Round 47 completed in 3.50 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0144
+    test_clean_acc: 63.17% (6317/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7290
+    train_clean_acc: 74.59%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 48 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [91, 35, 86, 87, 69, 5, 21, 42, 36, 82]
+[INFO] Clients training time: 2.35 seconds
+[INFO] Client 35 has weight diff norm 1.3831
+[INFO] Client 91 has weight diff norm 1.2050
+[INFO] Client 86 has weight diff norm 1.3408
+[INFO] Client 87 has weight diff norm 0.8899
+[INFO] Client 5 has weight diff norm 1.1801
+[INFO] Client 69 has weight diff norm 1.8838
+[INFO] Client 21 has weight diff norm 0.9391
+[INFO] Client 42 has weight diff norm 1.5103
+[INFO] Client 36 has weight diff norm 1.0240
+[INFO] Client 82 has weight diff norm 1.5436
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.37 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 48 completed in 3.45 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9803
+    test_clean_acc: 64.59% (6459/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8111
+    train_clean_acc: 72.32%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 49 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [22, 27, 78, 53, 54, 99, 83, 63, 32, 39]
+[INFO] Clients training time: 2.34 seconds
+[INFO] Client 22 has weight diff norm 0.9797
+[INFO] Client 27 has weight diff norm 1.0486
+[INFO] Client 53 has weight diff norm 0.9817
+[INFO] Client 78 has weight diff norm 1.4990
+[INFO] Client 54 has weight diff norm 0.9411
+[INFO] Client 99 has weight diff norm 1.3176
+[INFO] Client 83 has weight diff norm 1.2028
+[INFO] Client 63 has weight diff norm 0.9964
+[INFO] Client 32 has weight diff norm 1.0414
+[INFO] Client 39 has weight diff norm 1.3844
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.35 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.06 seconds
+[INFO] Round 49 completed in 3.42 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0060
+    test_clean_acc: 63.82% (6382/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7747
+    train_clean_acc: 72.49%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 50 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [73, 32, 11, 10, 60, 75, 54, 3, 1, 47]
+[INFO] Clients training time: 2.18 seconds
+[INFO] Client 32 has weight diff norm 1.2059
+[INFO] Client 73 has weight diff norm 1.7115
+[INFO] Client 11 has weight diff norm 0.6911
+[INFO] Client 10 has weight diff norm 1.2719
+[INFO] Client 60 has weight diff norm 2.0817
+[INFO] Client 75 has weight diff norm 1.0479
+[INFO] Client 54 has weight diff norm 0.9011
+[INFO] Client 3 has weight diff norm 1.0453
+[INFO] Client 47 has weight diff norm 0.8681
+[INFO] Client 1 has weight diff norm 1.5648
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.20 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.23 seconds
+[INFO] Round 50 completed in 3.44 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9839
+    test_clean_acc: 64.61% (6461/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8251
+    train_clean_acc: 71.53%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 51 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [56, 92, 45, 25, 0, 79, 6, 50, 21, 42]
+[INFO] Clients training time: 2.18 seconds
+[INFO] Client 92 has weight diff norm 0.8000
+[INFO] Client 56 has weight diff norm 1.0911
+[INFO] Client 45 has weight diff norm 1.2576
+[INFO] Client 25 has weight diff norm 1.0904
+[INFO] Client 79 has weight diff norm 1.2440
+[INFO] Client 0 has weight diff norm 1.2664
+[INFO] Client 6 has weight diff norm 0.9546
+[INFO] Client 50 has weight diff norm 1.7589
+[INFO] Client 21 has weight diff norm 1.0221
+[INFO] Client 42 has weight diff norm 1.4017
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.20 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.04 seconds
+[INFO] Round 51 completed in 3.24 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0823
+    test_clean_acc: 62.29% (6229/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8441
+    train_clean_acc: 71.45%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 52 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [48, 62, 81, 9, 24, 0, 97, 18, 25, 72]
+[INFO] Clients training time: 2.40 seconds
+[INFO] Client 48 has weight diff norm 0.9616
+[INFO] Client 62 has weight diff norm 2.4340
+[INFO] Client 81 has weight diff norm 1.4095
+[INFO] Client 9 has weight diff norm 2.0003
+[INFO] Client 24 has weight diff norm 1.5091
+[INFO] Client 0 has weight diff norm 1.1306
+[INFO] Client 97 has weight diff norm 1.4449
+[INFO] Client 18 has weight diff norm 2.0806
+[INFO] Client 25 has weight diff norm 0.8773
+[INFO] Client 72 has weight diff norm 1.1096
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.42 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.14 seconds
+[INFO] Round 52 completed in 3.57 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.1981
+    test_clean_acc: 57.61% (5761/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.9201
+    train_clean_acc: 68.52%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 53 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [14, 38, 24, 80, 99, 61, 6, 82, 51, 85]
+[INFO] Clients training time: 2.55 seconds
+[INFO] Client 38 has weight diff norm 1.3530
+[INFO] Client 14 has weight diff norm 1.3768
+[INFO] Client 24 has weight diff norm 1.3021
+[INFO] Client 80 has weight diff norm 1.6726
+[INFO] Client 99 has weight diff norm 1.2199
+[INFO] Client 61 has weight diff norm 1.3689
+[INFO] Client 6 has weight diff norm 0.9429
+[INFO] Client 82 has weight diff norm 1.5681
+[INFO] Client 51 has weight diff norm 1.3450
+[INFO] Client 85 has weight diff norm 1.4227
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.56 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 53 completed in 3.64 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9119
+    test_clean_acc: 67.47% (6747/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8280
+    train_clean_acc: 71.14%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 54 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [5, 7, 50, 81, 15, 4, 93, 94, 95, 3]
+[INFO] Clients training time: 2.45 seconds
+[INFO] Client 7 has weight diff norm 0.8343
+[INFO] Client 5 has weight diff norm 1.1955
+[INFO] Client 81 has weight diff norm 1.0395
+[INFO] Client 50 has weight diff norm 1.6726
+[INFO] Client 4 has weight diff norm 1.6658
+[INFO] Client 15 has weight diff norm 1.4538
+[INFO] Client 94 has weight diff norm 0.6867
+[INFO] Client 93 has weight diff norm 1.8284
+[INFO] Client 95 has weight diff norm 1.4152
+[INFO] Client 3 has weight diff norm 1.1001
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.47 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 54 completed in 3.57 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9135
+    test_clean_acc: 67.54% (6754/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8589
+    train_clean_acc: 70.75%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 55 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [22, 38, 40, 4, 65, 14, 58, 1, 34, 95]
+[INFO] Clients training time: 2.62 seconds
+[INFO] Client 22 has weight diff norm 1.0237
+[INFO] Client 38 has weight diff norm 1.3111
+[INFO] Client 40 has weight diff norm 1.1311
+[INFO] Client 4 has weight diff norm 1.9427
+[INFO] Client 14 has weight diff norm 1.3871
+[INFO] Client 65 has weight diff norm 2.1939
+[INFO] Client 1 has weight diff norm 1.4016
+[INFO] Client 58 has weight diff norm 1.3538
+[INFO] Client 34 has weight diff norm 0.9214
+[INFO] Client 95 has weight diff norm 1.3604
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.64 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 55 completed in 3.74 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9085
+    test_clean_acc: 67.71% (6771/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7613
+    train_clean_acc: 73.68%
+    train_lr: 0.0105
+
+[INFO] ============================== TRAINING ROUND: 56 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [79, 97, 34, 23, 2, 58, 32, 99, 70, 8]
+[INFO] Clients training time: 2.51 seconds
+[INFO] Client 79 has weight diff norm 1.0996
+[INFO] Client 97 has weight diff norm 1.2652
+[INFO] Client 34 has weight diff norm 0.8004
+[INFO] Client 23 has weight diff norm 1.0742
+[INFO] Client 2 has weight diff norm 1.3568
+[INFO] Client 58 has weight diff norm 1.2711
+[INFO] Client 32 has weight diff norm 1.1559
+[INFO] Client 99 has weight diff norm 1.1036
+[INFO] Client 70 has weight diff norm 1.2214
+[INFO] Client 8 has weight diff norm 1.2623
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.54 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.16 seconds
+[INFO] Round 56 completed in 3.70 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.8885
+    test_clean_acc: 68.25% (6825/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7075
+    train_clean_acc: 75.74%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 57 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [34, 31, 67, 45, 68, 14, 81, 61, 22, 9]
+[INFO] Clients training time: 2.39 seconds
+[INFO] Client 34 has weight diff norm 0.7773
+[INFO] Client 31 has weight diff norm 1.1159
+[INFO] Client 67 has weight diff norm 1.1111
+[INFO] Client 45 has weight diff norm 1.0382
+[INFO] Client 14 has weight diff norm 1.5012
+[INFO] Client 68 has weight diff norm 1.4613
+[INFO] Client 81 has weight diff norm 1.1086
+[INFO] Client 61 has weight diff norm 1.5120
+[INFO] Client 22 has weight diff norm 0.9756
+[INFO] Client 9 has weight diff norm 1.6624
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.41 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.10 seconds
+[INFO] Round 57 completed in 3.51 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.8741
+    test_clean_acc: 68.68% (6868/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.6784
+    train_clean_acc: 76.66%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 58 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [99, 62, 84, 80, 4, 81, 64, 22, 54, 25]
+[INFO] Clients training time: 2.40 seconds
+[INFO] Client 99 has weight diff norm 1.1531
+[INFO] Client 62 has weight diff norm 2.0200
+[INFO] Client 80 has weight diff norm 1.4232
+[INFO] Client 84 has weight diff norm 1.6928
+[INFO] Client 81 has weight diff norm 1.1597
+[INFO] Client 4 has weight diff norm 1.9956
+[INFO] Client 22 has weight diff norm 0.8215
+[INFO] Client 64 has weight diff norm 1.1404
+[INFO] Client 54 has weight diff norm 1.0228
+[INFO] Client 25 has weight diff norm 0.8660
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.42 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.21 seconds
+[INFO] Round 58 completed in 3.63 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9054
+    test_clean_acc: 67.65% (6765/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7555
+    train_clean_acc: 74.28%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 59 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [26, 98, 99, 54, 55, 2, 95, 19, 87, 85]
+[INFO] Clients training time: 2.62 seconds
+[INFO] Client 26 has weight diff norm 1.1320
+[INFO] Client 98 has weight diff norm 1.6128
+[INFO] Client 99 has weight diff norm 1.0701
+[INFO] Client 54 has weight diff norm 0.8233
+[INFO] Client 55 has weight diff norm 1.3863
+[INFO] Client 2 has weight diff norm 1.6856
+[INFO] Client 19 has weight diff norm 1.2399
+[INFO] Client 95 has weight diff norm 1.4696
+[INFO] Client 87 has weight diff norm 0.9132
+[INFO] Client 85 has weight diff norm 1.4906
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.63 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.04 seconds
+[INFO] Round 59 completed in 3.68 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9392
+    test_clean_acc: 66.54% (6654/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7898
+    train_clean_acc: 71.92%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 60 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [8, 99, 89, 44, 78, 69, 66, 26, 98, 3]
+[INFO] Clients training time: 2.57 seconds
+[INFO] Client 99 has weight diff norm 1.0696
+[INFO] Client 8 has weight diff norm 1.4315
+[INFO] Client 89 has weight diff norm 1.3666
+[INFO] Client 44 has weight diff norm 1.4632
+[INFO] Client 78 has weight diff norm 1.4735
+[INFO] Client 69 has weight diff norm 3.4955
+[INFO] Client 26 has weight diff norm 0.8516
+[INFO] Client 66 has weight diff norm 1.1388
+[INFO] Client 3 has weight diff norm 1.0640
+[INFO] Client 98 has weight diff norm 1.5191
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.59 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.15 seconds
+[INFO] Round 60 completed in 3.74 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9279
+    test_clean_acc: 66.89% (6689/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7795
+    train_clean_acc: 73.89%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 61 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [94, 26, 69, 8, 85, 28, 95, 90, 31, 73]
+[INFO] Clients training time: 2.58 seconds
+[INFO] Client 94 has weight diff norm 0.7481
+[INFO] Client 26 has weight diff norm 1.0795
+[INFO] Client 69 has weight diff norm 2.1281
+[INFO] Client 8 has weight diff norm 1.5512
+[INFO] Client 85 has weight diff norm 1.4824
+[INFO] Client 28 has weight diff norm 1.3739
+[INFO] Client 90 has weight diff norm 1.4628
+[INFO] Client 95 has weight diff norm 1.4288
+[INFO] Client 31 has weight diff norm 0.9181
+[INFO] Client 73 has weight diff norm 1.9837
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.61 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.25 seconds
+[INFO] Round 61 completed in 3.86 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.8905
+    test_clean_acc: 68.11% (6811/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.8207
+    train_clean_acc: 71.11%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 62 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [8, 98, 19, 88, 3, 18, 64, 40, 99, 49]
+[INFO] Clients training time: 2.55 seconds
+[INFO] Client 8 has weight diff norm 1.3065
+[INFO] Client 98 has weight diff norm 1.6830
+[INFO] Client 88 has weight diff norm 1.3185
+[INFO] Client 19 has weight diff norm 1.3421
+[INFO] Client 3 has weight diff norm 0.9873
+[INFO] Client 18 has weight diff norm 2.3825
+[INFO] Client 64 has weight diff norm 1.3857
+[INFO] Client 40 has weight diff norm 0.9698
+[INFO] Client 99 has weight diff norm 1.1316
+[INFO] Client 49 has weight diff norm 1.1793
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.58 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 62 completed in 3.66 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 1.0207
+    test_clean_acc: 65.94% (6594/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7031
+    train_clean_acc: 76.19%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 63 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [77, 38, 22, 0, 8, 1, 11, 78, 83, 7]
+[INFO] Clients training time: 2.33 seconds
+[INFO] Client 77 has weight diff norm 1.1984
+[INFO] Client 38 has weight diff norm 1.4184
+[INFO] Client 22 has weight diff norm 0.8463
+[INFO] Client 0 has weight diff norm 1.3672
+[INFO] Client 1 has weight diff norm 1.4348
+[INFO] Client 8 has weight diff norm 1.3787
+[INFO] Client 11 has weight diff norm 0.7512
+[INFO] Client 78 has weight diff norm 1.4324
+[INFO] Client 83 has weight diff norm 1.0718
+[INFO] Client 7 has weight diff norm 1.0158
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.35 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.08 seconds
+[INFO] Round 63 completed in 3.43 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.8768
+    test_clean_acc: 68.09% (6809/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.6645
+    train_clean_acc: 77.95%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 64 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [79, 30, 12, 86, 94, 58, 36, 42, 20, 82]
+[INFO] Clients training time: 2.37 seconds
+[INFO] Client 79 has weight diff norm 1.3162
+[INFO] Client 30 has weight diff norm 1.3128
+[INFO] Client 86 has weight diff norm 1.4115
+[INFO] Client 12 has weight diff norm 1.3835
+[INFO] Client 94 has weight diff norm 0.6900
+[INFO] Client 58 has weight diff norm 1.4839
+[INFO] Client 36 has weight diff norm 1.1064
+[INFO] Client 42 has weight diff norm 1.4252
+[INFO] Client 20 has weight diff norm 1.1208
+[INFO] Client 82 has weight diff norm 1.5075
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.38 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.11 seconds
+[INFO] Round 64 completed in 3.50 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.9267
+    test_clean_acc: 66.99% (6699/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.7391
+    train_clean_acc: 74.96%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 65 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [33, 70, 91, 14, 97, 3, 74, 34, 65, 0]
+[INFO] Clients training time: 2.61 seconds
+[INFO] Client 70 has weight diff norm 1.3623
+[INFO] Client 33 has weight diff norm 1.4673
+[INFO] Client 91 has weight diff norm 1.2612
+[INFO] Client 14 has weight diff norm 1.4488
+[INFO] Client 3 has weight diff norm 1.0048
+[INFO] Client 97 has weight diff norm 1.2915
+[INFO] Client 34 has weight diff norm 0.8089
+[INFO] Client 74 has weight diff norm 0.9443
+[INFO] Client 0 has weight diff norm 1.2973
+[INFO] Client 65 has weight diff norm 2.4775
+[INFO] Server aggregate time: 0.02 seconds
+[INFO] Server fit time: 2.63 seconds
+[INFO] Clients evaluation time: 0.00 seconds
+[INFO] Server evaluation time: 1.18 seconds
+[INFO] Round 65 completed in 3.81 seconds
+[INFO] ═══ Centralized Metrics ═══
+[INFO] 
+    test_clean_loss: 0.8632
+    test_clean_acc: 69.91% (6991/10000)
+
+[INFO] ═══ Client Fit Metrics ═══
+[INFO] 
+    train_clean_loss: 0.6793
+    train_clean_acc: 77.04%
+    train_lr: 0.0106
+
+[INFO] ============================== TRAINING ROUND: 66 ==============================
+[INFO] ClientManager: Selected clients
+[INFO] 
+    <class 'backfed.clients.base_benign_client.BenignClient'>: [86, 84, 24, 49, 51, 6, 85, 73, 61, 96]

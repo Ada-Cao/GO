@@ -1,0 +1,15 @@
+- atk_config=cifar10_multishot
+- aggregator=unweighted_fedavg
+- aggregator_config.unweighted_fedavg.eta=1.0
+- atk_config.model_poison_method=neurotoxin
+- atk_config.data_poison_method=a3fl
+- atk_config.fraction_adversaries=0.1
+- no_attack=False
+- seed=123456
+- cuda_visible_devices="0"
+- num_rounds=1100
+- save_logging=csv
+- dir_tag=a3fl_paper_a3fl_neurotoxin_fraction_0.1_seed_123456
+- training_mode=parallel
+- num_workers=0
+- progress_bar=False
