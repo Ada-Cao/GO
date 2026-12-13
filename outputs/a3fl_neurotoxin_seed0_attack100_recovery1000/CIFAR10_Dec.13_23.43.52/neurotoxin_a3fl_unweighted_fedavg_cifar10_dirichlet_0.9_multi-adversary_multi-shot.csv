@@ -1,0 +1,2 @@
+round,test_clean_loss,test_clean_acc,test_backdoor_loss,test_backdoor_acc,train_clean_loss,train_clean_acc,train_backdoor_loss,train_backdoor_acc
+2001,0.28013293881416323,0.9216,1.1675786470837064,0.5762222222222222,0.016007224359337758,0.9997117324877486,0.09245026614292558,0.9879518072289156
