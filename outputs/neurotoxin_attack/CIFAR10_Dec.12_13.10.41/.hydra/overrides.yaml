@@ -1,0 +1,3 @@
+- atk_config.data_poison_method=pattern
+- atk_config.model_poison_method=neurotoxin
+- dir_tag=neurotoxin_attack

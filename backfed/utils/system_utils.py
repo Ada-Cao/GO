@@ -3,6 +3,7 @@ System utility functions for FL.
 """
 
 import os
+import hashlib
 import random
 import socket
 import numpy as np
@@ -126,6 +127,13 @@ def set_attack_config(config: DictConfig):
         log(INFO, f"Attack type: {config.atk_config.attack_type}, Target class: {config.atk_config.target_class}")
     elif config.atk_config.attack_type == "all2all":
         log(INFO, f"Attack type: {config.atk_config.attack_type}")
+
+def client_task_seed(seed, server_round, client_id):
+    """Stable across processes, worker assignment, and attack-method names."""
+    identity = f"backfed-client-task-v1:{int(seed)}:{int(server_round)}:{int(client_id)}"
+    # Leave room for set_random_seed's offsets in NumPy's uint32 seed domain.
+    return int.from_bytes(hashlib.sha256(identity.encode()).digest()[:4], "big") % (2**32 - 8)
+
 
 def set_random_seed(seed=123123, deterministic=False):
     """Set random seed for reproducibility."""

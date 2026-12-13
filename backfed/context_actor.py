@@ -8,6 +8,7 @@ import ray
 from logging import INFO
 from typing import Dict, Any
 from backfed.utils import log
+from backfed.utils.resource_utils import process_memory_usage
 
 @ray.remote
 class ContextActor:
@@ -94,12 +95,6 @@ class ContextActor:
         Returns:
             dict: Memory usage statistics.
         """
-        import psutil
-        import os
-
-        process = psutil.Process(os.getpid())
-        memory_info = process.memory_info()
-
         # Get CUDA memory if available
         cuda_memory = {}
         if torch.cuda.is_available():
@@ -110,9 +105,7 @@ class ContextActor:
                 }
 
         return {
-            "rss": memory_info.rss / (1024 ** 2),  # MB
-            "vms": memory_info.vms / (1024 ** 2),  # MB
-            "shared": getattr(memory_info, "shared", 0) / (1024 ** 2),  # MB
+            **process_memory_usage(),
             "num_resource_packages": len(self.shared_resources),
             "cuda_memory": cuda_memory
         }

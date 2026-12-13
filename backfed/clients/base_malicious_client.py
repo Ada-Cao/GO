@@ -12,7 +12,7 @@ from backfed.poisons import Poison
 from backfed.context_actor import ContextActor
 from backfed.clients.base_client import BaseClient
 from backfed.utils import test_classifier
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 from hydra.utils import instantiate
 from torch.nn.utils import vector_to_parameters
 from backfed.const import Metrics
@@ -88,10 +88,7 @@ class MaliciousClient(BaseClient):
                                 poison_module=self.poison_module,
                                 poison_ratio=self.atk_config.poison_ratio
                             )
-        self.train_loader = DataLoader(poisoned_dataset,
-                                batch_size=self.client_config["batch_size"],
-                                shuffle=True, pin_memory=True,
-                            )
+        self.train_loader = self._make_train_loader(poisoned_dataset, pin_memory=True)
 
     def _update_and_sync_poison(self, selected_malicious_clients, server_round, normalization=None):
         """

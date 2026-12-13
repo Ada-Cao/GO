@@ -5,11 +5,17 @@ defaults:
   - atk_config: cifar10_multishot
   - _self_ # This ensures your config overrides the base config
 
+# Daily attacks use this native config. All attack implementations, trigger
+# settings and optimizers remain in base.yaml + atk_config/cifar10_multishot.yaml.
+
 # *Aggregator
 aggregator: unweighted_fedavg
 seed: 0 # Match the clean pretraining profile and its data partition
+# Clean pretraining exports here, independently of the checkpoint selected below.
 baseline_checkpoint_path: checkpoints/CIFAR10_a3fl_aligned_seed_${seed}/resnet18_round_2000_dir_${alpha}.pth
+# Resume from the actual round-2000 model produced by clean pretraining.
 checkpoint: ${baseline_checkpoint_path}
+checkpoint_validation: clean_baseline
 expected_checkpoint_round: 2000 # Reject accidental resume from a different round
 
 # Save the actual global model and trigger under each run's checkpoints/.
@@ -65,15 +71,23 @@ num_classes: 10
 
 # *Test configuration
 test_batch_size: 2048
-num_workers: 6 # Number of workers for dataloader
+num_workers: 0 # Stable laptop/server evaluation without extra dataloader processes
 pin_memory: True
 test_every: 1 # Test every x rounds
+
+# *Logging configuration
+save_logging: csv
+progress_bar: False
 
 # *Default local training configuration (passed to clients during training)
 client_config:
   # Training configuration
   local_epochs: 2
   batch_size: 64
+  # Keep BackFed's original SGD steps and worker RNG progression by default.
+  # Tail merging and per-task reseeding change training; enable only for ablations.
+  min_train_batch_size: null
+  reseed_each_round: False
   mixed_precision: False
   optimizer: sgd # Choose from the key in optimizer section below. Will be overridden to store DictConfig in client_optimizer_config
   lr: 0.002 # A3FL reference get_lr(): shared by benign/malicious late-stage clients

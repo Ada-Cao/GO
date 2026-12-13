@@ -5,7 +5,8 @@ import torch
 import torch.nn as nn
 
 from typing import Dict, Any, Tuple, List
-from torch.utils.data import DataLoader, Dataset, random_split
+from torch.utils.data import DataLoader, Dataset, RandomSampler, random_split
+from backfed.datasets.batch_sampler import MergeSmallTailBatchSampler
 from omegaconf import DictConfig
 from backfed.const import ModelUpdate, Metrics
 from hydra.utils import instantiate
@@ -68,11 +69,25 @@ class BaseClient:
             num_train = len(dataset) - num_val
 
             self.train_dataset, self.val_dataset = random_split(dataset, [num_train, num_val])
-            self.train_loader = DataLoader(self.train_dataset, batch_size=self.client_config["batch_size"], shuffle=True, pin_memory=False)
+            self.train_loader = self._make_train_loader(self.train_dataset)
             self.val_loader = DataLoader(self.val_dataset, batch_size=self.client_config["batch_size"], shuffle=True, pin_memory=False)
         else:
             self.train_dataset = dataset
-            self.train_loader = DataLoader(self.train_dataset, batch_size=self.client_config["batch_size"], shuffle=True, pin_memory=False)
+            self.train_loader = self._make_train_loader(self.train_dataset)
+
+    def _make_train_loader(self, dataset, pin_memory=False):
+        minimum = self.client_config.get("min_train_batch_size")
+        if minimum is None:
+            return DataLoader(dataset, batch_size=self.client_config.batch_size,
+                              shuffle=True, pin_memory=pin_memory)
+        # ClientApp seeds each task before construction. A private generator
+        # also keeps sampling separate from model/augmentation RNG consumption.
+        generator = torch.Generator().manual_seed(torch.initial_seed())
+        sampler = RandomSampler(dataset, generator=generator)
+        batch_sampler = MergeSmallTailBatchSampler(
+            sampler, self.client_config.batch_size, minimum)
+        return DataLoader(dataset, batch_sampler=batch_sampler, generator=generator,
+                          pin_memory=pin_memory)
 
     def _check_required_keys(self, train_package: Dict[str, Any], required_keys: List[str] = ["global_state_dict", "server_round"]):
         """

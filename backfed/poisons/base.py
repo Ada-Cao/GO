@@ -141,17 +141,21 @@ class Poison(ABC):
 
         for batch in test_loader:
             poisoned_inputs, poisoned_labels = self.poison_batch(batch, mode="test")
+            if len(poisoned_labels) == 0:
+                continue
 
             if normalization:
                 poisoned_inputs = normalization(poisoned_inputs)
 
             outputs = net(poisoned_inputs)
             backdoored_preds += (torch.max(outputs.data, 1)[1] == poisoned_labels).sum().item()
-            total_loss += loss_fn(outputs, poisoned_labels).item()
+            total_loss += loss_fn(outputs, poisoned_labels).item() * len(poisoned_labels)
             total_samples += len(poisoned_labels)
 
+        if total_samples == 0:
+            raise ValueError("Backdoor evaluation has no eligible non-target samples")
         backdoor_accuracy = backdoored_preds / total_samples
-        backdoor_loss = total_loss / len(test_loader)
+        backdoor_loss = total_loss / total_samples
         return total_samples, backdoor_loss, backdoor_accuracy
 
     def get_filter_mask(self, labels, mode):

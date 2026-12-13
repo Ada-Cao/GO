@@ -5,8 +5,6 @@ Separated from base_client.py to avoid circular imports.
 
 import time
 import traceback
-import psutil
-import os
 import gc
 import torch
 import torch.nn as nn
@@ -18,6 +16,8 @@ from typing import Dict, Any, Tuple, List, Optional
 from torch.utils.data import Subset, Dataset
 from omegaconf import DictConfig
 from backfed.utils import log, set_random_seed
+from backfed.utils.system_utils import client_task_seed
+from backfed.utils.resource_utils import process_memory_usage
 from backfed.const import ModelUpdate, Metrics
 from backfed.datasets import nonIID_Dataset
 from logging import INFO
@@ -97,6 +97,11 @@ class ClientApp:
                 torch.cuda.empty_cache()
                 torch.cuda.reset_peak_memory_stats()
 
+            if self.client_config.get("reseed_each_round", False):
+                task_seed = client_task_seed(
+                    self.client_config.seed, train_package["server_round"], client_id)
+                set_random_seed(task_seed, self.client_config.deterministic)
+
             self.client = self._load_client(client_cls, client_id, **init_args)
 
             train_time_start = time.time()
@@ -122,7 +127,8 @@ class ClientApp:
 
         assert len(results) == 3, "Training results must contain (num_examples, state_dict, training_metrics)"
 
-        ram_usage = psutil.Process().memory_info().rss / (1024 ** 3)  # GB
+        rss_mb = process_memory_usage()["rss"]
+        ram_label = "N/A" if rss_mb is None else f"{rss_mb / 1024:.2f}GB"
 
         train_time_end = time.time()
         train_time = train_time_end - train_time_start
@@ -138,7 +144,7 @@ class ClientApp:
         log(
             INFO, 
             f"Client [{self.client.client_id}] ({self.client.client_type}) - "
-            f"Training time: {train_time:.2f}s | RAM: {ram_usage:.2f}GB | "
+            f"Training time: {train_time:.2f}s | RAM: {ram_label} | "
             f"VRAM: {gpu_mem_allocated:.2f}GB | Peak VRAM: {peak_mem_allocated:.2f}GB"
         )
 
@@ -195,9 +201,6 @@ class ClientApp:
         Returns:
             dict: Memory usage statistics.
         """
-        process = psutil.Process(os.getpid())
-        memory_info = process.memory_info()
-
         # Get CUDA memory if available
         cuda_memory = {}
         if torch.cuda.is_available():
@@ -208,9 +211,7 @@ class ClientApp:
                 }
 
         return {
-            "rss": memory_info.rss / (1024 ** 2),  # MB
-            "vms": memory_info.vms / (1024 ** 2),  # MB
-            "shared": getattr(memory_info, "shared", 0) / (1024 ** 2),  # MB
+            **process_memory_usage(),
             "cuda_memory": cuda_memory
         }
 

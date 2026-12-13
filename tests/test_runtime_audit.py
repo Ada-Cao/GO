@@ -51,6 +51,7 @@ class RuntimeAuditTests(unittest.TestCase):
     def test_integer_checkpoint_loads_the_requested_alpha_only(self):
         cfg = self.configuration()
         cfg.checkpoint = 2000
+        cfg.checkpoint_validation = "legacy" # This fixture deliberately uses the bundled format.
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory) / "checkpoints/CIFAR10_unweighted_fedavg_1.0"
             self.checkpoint(folder / "resnet18_round_2000_dir_0.1.pth", marker=1)
@@ -62,6 +63,7 @@ class RuntimeAuditTests(unittest.TestCase):
     def test_checkpoint_cannot_silently_change_partition_or_resume_round(self):
         cfg = self.configuration()
         cfg.checkpoint = 2000
+        cfg.checkpoint_validation = "legacy"
         with tempfile.TemporaryDirectory() as directory:
             wrong_alpha = Path(directory) / "checkpoints/CIFAR10_unweighted_fedavg_1.0/resnet18_round_2000_dir_0.1.pth"
             self.checkpoint(wrong_alpha)

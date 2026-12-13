@@ -1,5 +1,6 @@
 """Publish actual round 2000 and load identical weights for every attack."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,6 +69,8 @@ class SharedBaselineTests(unittest.TestCase):
         cfg = configuration(overrides=[f"atk_config.model_poison_method={model}",
                                        f"atk_config.data_poison_method={poison}"])
         cfg.baseline_checkpoint_path = str(path)
+        cfg.checkpoint = str(path)
+        cfg.checkpoint_validation = "clean_baseline"
         server = object.__new__(BaseServer)
         server.config = cfg
         server.device = torch.device("cpu")
@@ -108,6 +111,9 @@ class SharedBaselineTests(unittest.TestCase):
         server.fl_dataloader.partition_digest = "different-partition"
         with self.assertRaisesRegex(ValueError, "partition digest"):
             server._load_checkpoint()
+        server.config.checkpoint_validation = "legacy"
+        with self.assertRaisesRegex(ValueError, "partition digest"):
+            server._load_checkpoint()
         server.fl_dataloader.partition_digest = "partition-A"
         server.config.partition_seed = 1
         with self.assertRaisesRegex(ValueError, "partition_seed mismatch"):
@@ -129,12 +135,52 @@ class SharedBaselineTests(unittest.TestCase):
             server._export_clean_baseline(different)
         self.assertEqual(path.read_bytes(), original)
 
-    def test_default_pretrain_and_attack_share_seed_partition_and_checkpoint_path(self):
-        pretrain, attack = configuration("cifar10_a3fl_pretrain"), configuration()
+    def test_legacy_attack_input_does_not_change_clean_pretraining_export(self):
+        pretrain = configuration("cifar10_a3fl_pretrain")
+        attack = configuration(overrides=["checkpoint=checkpoints/legacy.pth",
+                                          "checkpoint_validation=legacy"])
         self.assertEqual(pretrain.seed, attack.seed)
         self.assertEqual(pretrain.partition_seed, attack.partition_seed)
-        self.assertEqual(pretrain.pretrain_export_path, attack.checkpoint)
+        self.assertEqual(pretrain.pretrain_export_path, attack.baseline_checkpoint_path)
+        self.assertNotEqual(pretrain.pretrain_export_path, attack.checkpoint)
+        self.assertEqual(pretrain.checkpoint_validation, "clean_baseline")
+        self.assertEqual(attack.checkpoint_validation, "legacy")
         self.assertEqual(pretrain.pretrain_export_round, attack.expected_checkpoint_round)
+
+    def legacy_checkpoint(self, model_state=None):
+        path = self.directory / "legacy.pth"
+        torch.save({"server_round": 2000, "metrics": {}, "model_name": "resnet18",
+                    "model_state": ResNet18().state_dict() if model_state is None else model_state}, path)
+        server = self.attack_server(path)
+        server.config.checkpoint_validation = "legacy"
+        return server, path
+
+    def test_legacy_checkpoint_loads_identical_weights_and_records_its_source(self):
+        server, path = self.legacy_checkpoint()
+        with open_dict(server.config):
+            server.config.output_dir = str(self.directory / "comparison")
+        before = path.read_bytes()
+        expected = torch.load(path, map_location="cpu", weights_only=True)["model_state"]
+        server._init_model()
+        self.assertEqual(server.start_round, 2001)
+        self.assertTrue(all(torch.equal(value, server.global_model.state_dict()[key])
+                            for key, value in expected.items()))
+        self.assertEqual(path.read_bytes(), before)
+        reference = json.loads((Path(server.config.output_dir) / "initial_checkpoint_reference.json").read_text())
+        self.assertEqual(reference["validation_mode"], "legacy")
+        self.assertFalse(reference["clean_baseline_verified"])
+        self.assertEqual(reference["sha256"], server._file_sha256(path))
+
+    def test_strict_baseline_mode_rejects_missing_legacy_provenance(self):
+        server, _ = self.legacy_checkpoint()
+        server.config.checkpoint_validation = "clean_baseline"
+        with self.assertRaisesRegex(ValueError, "actual-round clean"):
+            server._load_checkpoint()
+
+    def test_legacy_mode_still_rejects_incompatible_weights(self):
+        server, _ = self.legacy_checkpoint({"wrong_layer": torch.zeros(1)})
+        with self.assertRaisesRegex(RuntimeError, "state_dict"):
+            server._init_model()
 
 
 if __name__ == "__main__":

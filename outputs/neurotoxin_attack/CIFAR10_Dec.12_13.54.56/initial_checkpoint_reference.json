@@ -1,0 +1,7 @@
+{
+  "path": "/home/caoleqi/AdaCao/\u6bd5\u4e1a\u8bbe\u8ba1/BackFed-Sever/checkpoints/CIFAR10_unweighted_fedavg_0.5/resnet18_round_2000_dir_0.9.pth",
+  "sha256": "a373d1091f7614ae27079042c7a443a6a4b0e5e8672aad91d0172a5671ad5c90",
+  "server_round": 2000,
+  "validation_mode": "legacy",
+  "clean_baseline_verified": false
+}

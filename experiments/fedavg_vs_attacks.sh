@@ -1,5 +1,5 @@
 ######## Baseline: FedAvg against attacks ########
-# For the unified CIFAR-10 paper protocol, prefer a3fl_paper_baselines.sh.
+# For the current CIFAR-10 experiments, use run_attack.sh <method> <log-file>.
 # The historical extra methods and other dataset sweeps are retained below.
 
 ############## CIFAR10 Multishot ################

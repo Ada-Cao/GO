@@ -65,6 +65,8 @@ client_config:
   dataset: ${dataset}
   local_epochs: 2
   batch_size: 64
+  min_train_batch_size: null # Opt in to merging tiny tails into the previous batch
+  reseed_each_round: False # Opt in to worker-independent client/round random streams
   mixed_precision: True # Use mixed precision and grad scaling during training
   optimizer: sgd # Choose from the key in optimizer section below. Will be overridden to store DictConfig in client_optimizer_config
   lr: 0.1
@@ -92,6 +94,10 @@ save_checkpoint_rounds: [200, 400, 600, 800, 1000] # Save the model at the speci
 # 3. checkpoint is a weight path (.pth), the weight will be loaded from the path
 # If checkpoint is Null, the weight will not be loaded
 checkpoint: Null # A number (round) | weight path (.pth) | "wandb" (load from wandb) | Null
+# auto: validate marked/shared clean baselines; clean_baseline: require provenance;
+# legacy: allow bundled/external checkpoints without clean-pretraining metadata.
+# Marked clean baselines are always validated, including in legacy mode.
+checkpoint_validation: auto
 
 # *Logging configuration
 save_logging: csv # Choose from [wandb, csv (save to table), both (wandb & csv), Null (no save logging)]

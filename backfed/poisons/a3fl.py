@@ -147,6 +147,7 @@ class A3FL(Pattern):
                 break
 
             backdoor_preds, total_loss, total_sample = 0, 0.0, 0
+            total_adaptation_term, total_objective = 0.0, 0.0
     
             # Periodically update adversarial models
             if trigger_train_epoch % self.dm_adv_K == 0 and trigger_train_epoch != 0:
@@ -194,7 +195,9 @@ class A3FL(Pattern):
 
                 # Track metrics
                 backdoor_preds += (torch.max(outputs.data, 1)[1] == poison_labels).sum().item()
-                total_loss += backdoor_loss.item()
+                total_loss += backdoor_loss.item() * len(poison_labels)
+                total_adaptation_term += (loss.detach() - backdoor_loss.detach()).item() * len(poison_labels)
+                total_objective += loss.item() * len(poison_labels)
                 total_sample += len(poison_labels)
 
             # Calculate epoch metrics
@@ -202,10 +205,10 @@ class A3FL(Pattern):
                 log(WARNING, f"Client [{client_id}]: No non-target samples for trigger optimization")
                 break
             local_asr = backdoor_preds / total_sample
-            avg_loss = total_loss / len(dataloader)
+            avg_loss = total_loss / total_sample
 
             if trigger_train_epoch % 10 == 0:
-                log(INFO, f"Epoch {trigger_train_epoch} - updated trigger: local_asr: {local_asr*100:.2f}% | threshold_asr: {threshold_label} | backdoor_loss: {avg_loss:.4f}")
+                log(INFO, f"Epoch {trigger_train_epoch} - updated trigger: local_asr: {local_asr*100:.2f}% | threshold_asr: {threshold_label} | backdoor_loss: {avg_loss:.4f} | adaptation_term: {total_adaptation_term / total_sample:.4f} | objective_loss: {total_objective / total_sample:.4f}")
 
         # Cleanup
         adv_models.clear()

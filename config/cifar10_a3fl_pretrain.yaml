@@ -11,6 +11,7 @@ client_selection_seed: null # Keep the clean pretraining seed convention
 client_schedule:
   enabled: False
 checkpoint: null
+checkpoint_validation: clean_baseline
 pretrain_model_path: null
 expected_checkpoint_round: null
 num_rounds: 2000
@@ -33,6 +34,9 @@ aggregator_config:
 client_config:
   local_epochs: 2
   batch_size: 64
+  # Preserve the protocol that produced the existing, correct clean baseline.
+  min_train_batch_size: null
+  reseed_each_round: False
   lr: 0.01
   momentum: 0.9
   weight_decay: 0.0005

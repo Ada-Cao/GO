@@ -1,0 +1,53 @@
+[INFO] Failed to auto-detect TPU type.
+[INFO] Failed to configure TPU pod. Got: tpu_name: None, worker_id: None, accelerator_type: None
+[INFO] Local Ray node address: 127.0.0.1
+[INFO] Date: 2026-12-12 | PyTorch 2.7.1+cu128
+[INFO] Total CPUs: 24, Total GPUs: 1 on caoleqi-ROG-Strix-G16-G615LR-G615LR.
+[INFO] Client CPUS: 1, Client GPUs: 0.5
+[INFO] Number of concurrent clients: 2
+[INFO] Set random seed to 0
+[INFO] Malicious clients: [49, 97, 53, 5, 33, 65, 62, 51, 38, 61]
+[INFO] Attack type: all2one, Target class: 2
+[INFO] Loaded client data indices from data_splits/independent_v1_ff9465b67c288da4.pkl
+[INFO] Data partition: cache=/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/data_splits/independent_v1_ff9465b67c288da4.pkl; sha256=2401486481ecd8ac822b40aeef547ee077b968e549a2d23944b0bbce7b9be388
+[ERROR] Error: Error in call to target 'backfed.servers.fedavg_server.UnweightedFedAvgServer':
+ValueError('Shared attack baseline must be an actual-round clean pretraining snapshot')
+full_key: aggregator_config.unweighted_fedavg
+Traceback (most recent call last):
+  File "/home/caoleqi/miniforge3/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 129, in _call_target
+    result = _target_(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/backfed/servers/fedavg_server.py", line 47, in __init__
+    super(UnweightedFedAvgServer, self).__init__(server_config, server_type, **kwargs)
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/backfed/servers/base_server.py", line 78, in __init__
+    self._init_model()
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/backfed/servers/base_server.py", line 121, in _init_model
+    checkpoint = self._load_checkpoint()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/backfed/servers/base_server.py", line 290, in _load_checkpoint
+    self._validate_clean_baseline(resume_model_dict)
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/backfed/servers/base_server.py", line 317, in _validate_clean_baseline
+    raise ValueError("Shared attack baseline must be an actual-round clean pretraining snapshot")
+ValueError: Shared attack baseline must be an actual-round clean pretraining snapshot
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/caoleqi/AdaCao/毕业设计/BackFed-Sever/main.py", line 32, in main
+    server : BaseServer = instantiate(config.aggregator_config[aggregator], server_config=config, _recursive_=False)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/miniforge3/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 251, in instantiate
+    return _instantiate_impl(config, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/miniforge3/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 299, in _instantiate_impl
+    return instantiate_node(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/miniforge3/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 420, in instantiate_node
+    return _call_target(_target_, partial, args, kwargs, full_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caoleqi/miniforge3/envs/backfed/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 138, in _call_target
+    raise InstantiationException(_with_full_key(msg, full_key)) from e
+hydra.errors.InstantiationException: Error in call to target 'backfed.servers.fedavg_server.UnweightedFedAvgServer':
+ValueError('Shared attack baseline must be an actual-round clean pretraining snapshot')
+full_key: aggregator_config.unweighted_fedavg
+

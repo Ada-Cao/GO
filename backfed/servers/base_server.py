@@ -241,6 +241,12 @@ class BaseServer:
         2. From a specific round
         3. From local path
         """
+        validation = self.config.get("checkpoint_validation", "auto")
+        if validation not in {"auto", "clean_baseline", "legacy"}:
+            raise ValueError(
+                f"Unknown checkpoint_validation: {validation}. "
+                "Choose auto, clean_baseline, or legacy."
+            )
         if self.config.checkpoint == "wandb":
             # Fetch the model from W&B
             api = wandb.Api()
@@ -286,15 +292,28 @@ class BaseServer:
                 "Adjust the attack window and expected_checkpoint_round together."
             )
         is_shared_path = str(self.config.checkpoint) == str(self.config.get("baseline_checkpoint_path"))
-        if is_shared_path or resume_model_dict.get("checkpoint_role") == "clean_attack_baseline":
+        # Legacy input selection must not disable validation of a checkpoint
+        # that explicitly identifies itself as a verified clean baseline.
+        clean_baseline_verified = (
+            validation == "clean_baseline"
+            or resume_model_dict.get("checkpoint_role") == "clean_attack_baseline"
+            or (validation == "auto" and is_shared_path)
+        )
+        if clean_baseline_verified:
             self._validate_clean_baseline(resume_model_dict)
+            applied_validation = "clean_baseline"
+            log(INFO, "Checkpoint source: verified clean-pretraining baseline")
+        else:
+            applied_validation = "legacy" if validation == "legacy" else "basic"
+            log(INFO, "Checkpoint source: legacy/external; clean-pretraining provenance is unverified")
         self.initial_checkpoint_path = os.path.abspath(checkpoint_path)
         self.initial_checkpoint_sha256 = self._file_sha256(checkpoint_path)
         log(INFO, f"Loaded checkpoint from round {start_round} with metrics: {resume_model_dict['metrics']}")
         log(INFO, f"Initial checkpoint: {self.initial_checkpoint_path}; sha256={self.initial_checkpoint_sha256}")
         if self.config.get("output_dir"):
             reference = {"path": self.initial_checkpoint_path, "sha256": self.initial_checkpoint_sha256,
-                         "server_round": int(start_round)}
+                         "server_round": int(start_round), "validation_mode": applied_validation,
+                         "clean_baseline_verified": clean_baseline_verified}
             output_path = Path(self.config.output_dir) / "initial_checkpoint_reference.json"
             output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path.write_text(json.dumps(reference, indent=2) + "\n", encoding="utf-8")
